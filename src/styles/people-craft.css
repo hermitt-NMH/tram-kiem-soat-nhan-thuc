@@ -1,0 +1,1277 @@
+/* ==========================================================================
+   people-craft.css — Tactile Crew Profiles, Click-to-Flip Crew Pass,
+   Logo Surface Showcase, Lightbox Navigation & Governance Stepper
+   Scoped exclusively to MembersPage, IdentityGalleryPage, GovernancePage.
+   Uses ONLY verified custom properties from src/styles/tokens.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Shared Micro-Motion & Panel Settle Primitives
+   -------------------------------------------------------------------------- */
+@keyframes pc-panel-settle {
+  from {
+    opacity: 0.72;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pc-media-fade {
+  from {
+    opacity: 0.78;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pc-settle {
+  animation: pc-panel-settle 180ms var(--ease-out) both;
+}
+
+.pc-media-settle {
+  animation: pc-media-fade 180ms var(--ease-out) both;
+}
+
+.pc-inline-code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   2. MembersPage — Role Filter Bar & Living Cast Cards
+   -------------------------------------------------------------------------- */
+.pc-role-bar-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-block-end: 24px;
+}
+
+.pc-role-filter {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  max-width: 100%;
+}
+
+.pc-role-indicator {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--accent-primary);
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    transform 240ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+  transform-origin: left center;
+}
+
+.pc-role-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+  text-align: left;
+}
+
+.pc-role-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.pc-role-btn--active {
+  background-color: var(--bg-card);
+  border-color: #bfdbe0;
+  color: var(--accent-primary);
+}
+
+.pc-role-btn--active:hover {
+  background-color: var(--bg-card);
+  color: var(--accent-primary);
+}
+
+.pc-role-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+}
+
+.pc-role-btn--active .pc-role-count {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  border-color: var(--accent-primary);
+}
+
+.pc-role-caption {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 48ch;
+}
+
+@media (max-width: 640px) {
+  .pc-role-filter {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .pc-role-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Rock-steady Member Card with child portrait zoom & arrow glide */
+.pc-member-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 200ms var(--ease-out);
+}
+
+.pc-member-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pc-member-media-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 480ms var(--ease-out);
+}
+
+.pc-member-body {
+  padding: 18px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.pc-member-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  align-self: flex-start;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.pc-member-track--keeper {
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  border-color: #bfdbe0;
+}
+
+.pc-member-track--actor {
+  background-color: var(--state-invincible-bg);
+  color: var(--state-invincible-ink);
+  border-color: var(--state-invincible-border);
+}
+
+.pc-member-footer {
+  padding: 0 20px 20px;
+}
+
+.pc-card-cta {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.pc-btn-arrow {
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pc-member-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .pc-member-card:hover .pc-member-media-inner {
+    transform: scale(1.03);
+  }
+
+  .pc-member-card:hover .pc-btn-arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* Editorial 8-Member Dossier Index Strip (Detail Page) */
+.pc-dossier-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 18px;
+}
+
+.pc-dossier-nav-pair {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pc-dossier-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-end: 28px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.pc-dossier-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.pc-dossier-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.pc-dossier-tab--active {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-primary);
+}
+
+.pc-dossier-tab--active:hover {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  color: var(--text-on-primary);
+}
+
+.pc-dossier-tab-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.pc-dossier-tab-name {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.pc-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.pc-detail-portrait-frame {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1040px) {
+  .pc-dossier-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .pc-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pc-dossier-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. IdentityGalleryPage — Logo Surface Switcher & Color Swatch Inspector
+   -------------------------------------------------------------------------- */
+.pc-logo-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-block-end: 24px;
+}
+
+@media (max-width: 960px) {
+  .pc-logo-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pc-surface-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pc-surface-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.pc-surface-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.pc-surface-btn--active {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-primary);
+}
+
+.pc-surface-btn--active:hover {
+  color: var(--text-on-primary);
+}
+
+.pc-surface-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(22, 32, 40, 0.22);
+  flex-shrink: 0;
+}
+
+.pc-surface-dot--paper {
+  background-color: #f7f5f0;
+}
+
+.pc-surface-dot--slate {
+  background-color: #161e26;
+  border-color: rgba(244, 240, 232, 0.45);
+}
+
+.pc-surface-dot--grid {
+  background-color: #f4f1e8;
+  background-image:
+    linear-gradient(to right, rgba(18, 78, 91, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 78, 91, 0.25) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.pc-logo-stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  aspect-ratio: 360 / 160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.pc-logo-stage--paper {
+  background-color: var(--bg-canvas);
+}
+
+.pc-logo-stage--slate {
+  background-color: var(--bg-stage);
+  border-color: var(--border-stage);
+}
+
+.pc-logo-stage--grid {
+  background-color: #f4f1e8;
+  background-image:
+    linear-gradient(to right, rgba(18, 78, 91, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 78, 91, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pc-logo-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Interactive Brand Color Swatch Chips */
+.pc-swatch-list {
+  display: grid;
+  gap: 10px;
+}
+
+.pc-swatch-chip {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.pc-swatch-chip:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.pc-swatch-chip--active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
+}
+
+.pc-swatch-block {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(22, 32, 40, 0.14);
+  flex-shrink: 0;
+}
+
+.pc-swatch-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.pc-swatch-hex {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.pc-swatch-copy-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.pc-swatch-copy-tag--copied {
+  background-color: var(--state-rewind-bg);
+  color: var(--state-rewind-ink);
+  border-color: var(--state-rewind-border);
+}
+
+.pc-swatch-detail {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 420px) {
+  .pc-swatch-chip {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+
+  .pc-swatch-block {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pc-swatch-copy-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. IdentityGalleryPage — Tactile Click-to-Flip Crew Pass (54×86mm)
+   -------------------------------------------------------------------------- */
+.pc-badge-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pc-badge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pc-lanyard-assembly {
+  position: relative;
+  width: 100%;
+  max-width: 332px;
+  padding-top: 34px;
+  margin-inline: auto;
+}
+
+/* Realistic Lanyard Ribbon & Swivel Clasp linked cleanly into the pass slot */
+.pc-lanyard-clasp {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76px;
+  height: 54px;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pc-lanyard-strap {
+  width: 30px;
+  height: 18px;
+  background-color: var(--accent-primary);
+  border-inline: 2px solid #0c3943;
+  border-radius: 3px 3px 0 0;
+  position: relative;
+}
+
+.pc-lanyard-strap::after {
+  content: '';
+  position: absolute;
+  inset-inline: 4px;
+  top: 6px;
+  height: 2px;
+  background-color: rgba(247, 245, 240, 0.35);
+}
+
+.pc-lanyard-metal {
+  width: 38px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #566777 0%, #2e3b46 100%);
+  border: 1px solid #1e2830;
+}
+
+.pc-lanyard-hook {
+  width: 14px;
+  height: 24px;
+  margin-top: -1px;
+  border: 3px solid #3c4d5c;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: transparent;
+}
+
+/* 3D Click-Triggered Flip Container (NEVER hover tilt) */
+.pc-pass-scene {
+  perspective: 1100px;
+  width: 100%;
+}
+
+.pc-pass-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 16px;
+}
+
+.pc-pass-trigger:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 6px;
+}
+
+.pc-pass-card {
+  position: relative;
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms var(--ease-out);
+}
+
+.pc-pass-card--flipped {
+  transform: rotateY(180deg);
+}
+
+.pc-pass-face {
+  grid-area: 1 / 1;
+  min-height: 492px;
+  width: 100%;
+  border-radius: 16px;
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-stage);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pc-pass-face--front {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  transform: rotateY(0deg);
+}
+
+.pc-pass-face--back {
+  background-color: var(--bg-stage);
+  color: var(--text-on-stage);
+  border-color: var(--border-stage);
+  transform: rotateY(180deg);
+}
+
+.pc-pass-header-front {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  padding: 14px 18px 15px;
+  text-align: center;
+}
+
+.pc-pass-header-back {
+  padding: 14px 18px 14px;
+  border-bottom: 1px solid var(--border-stage);
+  text-align: center;
+}
+
+.pc-pass-slot {
+  width: 48px;
+  height: 9px;
+  border-radius: 999px;
+  margin: 0 auto 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.pc-pass-slot--front {
+  background-color: #092c34;
+}
+
+.pc-pass-slot--back {
+  background-color: #0c1116;
+}
+
+.pc-pass-body-front {
+  padding: 18px 18px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+}
+
+.pc-pass-avatar {
+  width: 106px;
+  height: 106px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--accent-primary);
+  background-color: var(--bg-subtle);
+  flex-shrink: 0;
+}
+
+.pc-pass-role-pill {
+  width: 100%;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 0.81rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pc-pass-footer-front {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pc-pass-body-back {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  font-size: 0.86rem;
+  flex: 1;
+  align-content: start;
+}
+
+.pc-pass-slogan-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-stage-panel);
+  border: 1px solid var(--border-stage);
+}
+
+.pc-pass-footer-back {
+  padding: 13px 16px;
+  border-top: 1px solid var(--border-stage);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-on-stage-secondary);
+}
+
+.pc-pass-hint {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+.pc-member-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pc-member-pick-btn {
+  min-height: 44px;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 400px) {
+  .pc-pass-face {
+    min-height: 460px;
+  }
+
+  .pc-pass-avatar {
+    width: 92px;
+    height: 92px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. IdentityGalleryPage — Lightbox with Prev/Next Navigation
+   -------------------------------------------------------------------------- */
+.pc-lightbox-panel {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  max-width: 880px;
+  width: 100%;
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-stage);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 14px;
+}
+
+.pc-lightbox-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pc-lightbox-stage {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+}
+
+.pc-lightbox-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pc-lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 560px) {
+  .pc-lightbox-panel {
+    padding: 16px;
+  }
+
+  .pc-kbd-hint {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. GovernancePage — Interactive Roadmap Visual Stepper & Mobile Hygiene
+   -------------------------------------------------------------------------- */
+.pc-roadmap-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 20px;
+}
+
+.pc-roadmap-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pc-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding-block: 10px 6px;
+}
+
+/* Continuous desktop spine connecting station nodes 01 -> 05 */
+.pc-stepper-rail {
+  position: absolute;
+  top: 30px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--border-subtle);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pc-stepper-rail-completed {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 25%;
+  background-color: var(--state-rewind-ink);
+}
+
+.pc-stepper-rail-active {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 25%;
+  width: 50%;
+  background-color: var(--accent-primary);
+}
+
+.pc-step-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 10px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.pc-step-node:hover {
+  background-color: var(--bg-subtle);
+}
+
+.pc-step-node--selected {
+  background-color: var(--accent-primary-soft);
+  border-color: #bfdbe0;
+}
+
+.pc-step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.pc-step-node--done .pc-step-circle {
+  background-color: var(--state-rewind-ink);
+  border-color: var(--state-rewind-ink);
+  color: #ffffff;
+}
+
+.pc-step-node--active .pc-step-circle {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-primary);
+}
+
+.pc-step-node--upcoming .pc-step-circle {
+  background-color: var(--bg-elevated);
+  border-style: dashed;
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+.pc-step-node--selected .pc-step-circle {
+  box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 5px var(--accent-primary);
+}
+
+.pc-step-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pc-step-phase {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pc-step-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.pc-step-state {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pc-step-node--done .pc-step-state {
+  color: var(--state-rewind-ink);
+}
+
+.pc-step-node--active .pc-step-state {
+  color: var(--accent-primary);
+}
+
+/* Focused Detail Strip below Stepper (Level 2 inside .surface-card) */
+.pc-step-detail {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.pc-step-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.pc-step-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .pc-step-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile/Tablet Vertical Connected Timeline Spine (< 860px) */
+@media (max-width: 860px) {
+  .pc-stepper {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-block: 4px;
+  }
+
+  .pc-stepper-rail {
+    top: 24px;
+    bottom: 24px;
+    left: 27px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+
+  .pc-stepper-rail-completed {
+    inset-inline: 0;
+    inset-block-start: 0;
+    width: auto;
+    height: 25%;
+  }
+
+  .pc-stepper-rail-active {
+    inset-inline: 0;
+    inset-block-start: 25%;
+    width: auto;
+    height: 50%;
+  }
+
+  .pc-step-node {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    padding: 8px 10px 8px 7px;
+    gap: 14px;
+  }
+
+  .pc-step-meta {
+    align-items: flex-start;
+    flex: 1;
+  }
+}
+
+.pc-roadmap-row--focused td {
+  background-color: var(--accent-primary-soft);
+}
+
+/* Governance Mobile Overflow & Table Hygiene (320px–720px) */
+.pc-gov-table td,
+.pc-gov-table th {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pc-folder-name {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .pc-card-cta,
+  .pc-member-body .btn,
+  .pc-dossier-header .btn,
+  .pc-lightbox-nav .btn,
+  .pc-gov-table .btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pc-doc-card {
+    padding: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Intentional Reduced Motion Support
+   Preserves color/opacity state feedback; removes spatial motion & 3D flip.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pc-settle,
+  .pc-media-settle {
+    animation: none;
+  }
+
+  .pc-role-indicator {
+    transition: opacity 120ms linear;
+  }
+
+  .pc-member-media-inner,
+  .pc-btn-arrow {
+    transition: none;
+  }
+
+  .pc-member-card:hover .pc-member-media-inner,
+  .pc-member-card:hover .pc-btn-arrow {
+    transform: none;
+  }
+
+  /* Instant crossfade fallback for Crew Pass (no 3D spin) */
+  .pc-pass-scene {
+    perspective: none;
+  }
+
+  .pc-pass-card,
+  .pc-pass-card--flipped {
+    transform: none;
+    transform-style: flat;
+    transition: none;
+  }
+
+  .pc-pass-face--front,
+  .pc-pass-face--back {
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 150ms linear;
+  }
+
+  .pc-pass-card:not(.pc-pass-card--flipped) .pc-pass-face--front {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  .pc-pass-card:not(.pc-pass-card--flipped) .pc-pass-face--back {
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+  }
+
+  .pc-pass-card--flipped .pc-pass-face--front {
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+  }
+
+  .pc-pass-card--flipped .pc-pass-face--back {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+}
