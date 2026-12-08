@@ -1,7 +1,7 @@
 export interface TeamMember {
   id: string;
   order: number;
-  codeName: string;
+  shortName: string;
   fullName: string;
   studentId: string;
   email: string;
@@ -63,20 +63,20 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'ddhuy',
     order: 1,
-    codeName: 'DDHuy',
+    shortName: 'Đức Huy',
     fullName: 'Đặng Đức Huy',
     studentId: '26127160',
     email: 'ddhuy2622@clc.fitus.edu.vn',
-    teamRole: 'Phát triển nội dung học thuật & Lồng tiếng dẫn chuyện mở đầu',
-    filmRole: 'Người Gác Trạm 1',
+    teamRole: 'Làm Poster báo cáo',
+    filmRole: 'Người Gác Trạm 1 (Dẫn mở đầu & Phân tích Học tập)',
     scriptSegments:
-      'Video dựng bằng AI + Đồ họa: Thu âm dẫn chuyện mở đầu Trạm Kiểm Soát Nhận Thức và phân tích trực tiếp Hồ sơ Học tập (Vật chứng 01, 02, 03).',
+      'Video dựng bằng AI + Đồ họa: Thu âm dẫn chuyện mở đầu Trạm Kiểm Soát Nhận Thức và phân tích trực tiếp Hồ sơ Học tập (Tình huống 1, 2, 3).',
     scenesAppeared: ['Mở đầu (0:00 – 0:45)', 'Vật chứng 01', 'Vật chứng 02', 'Vật chứng 03', 'Thông điệp kết'],
-    strengths: ['Tư duy hệ thống', 'Thu âm & dẫn chuyện mạch lạc', 'Phân tích lập luận', 'Xây dựng khung kịch bản'],
+    strengths: ['Tổng hợp ý chính & số liệu nghiên cứu', 'Thiết kế bố cục Poster trực quan', 'Thu âm dẫn chuyện mạch lạc'],
     responsibilities: [
-      'Định hướng cấu trúc tổng thể của đề tài và mạch dẫn mở đầu Trạm Kiểm Soát Nhận Thức',
-      'Trực tiếp thu âm lồng tiếng vai Người Gác Trạm 1, kết nối và phân tích 3 tình huống học đường',
-      'Phối hợp hoàn thiện nội dung học thuật cho phần Hồ sơ Học tập và cuốn báo cáo',
+      'Phối hợp cùng Nguyễn Tân Hải Huy và Lương Ngọc Thành Huy tổng hợp ý chính, số liệu nổi bật từ bài nghiên cứu để thiết kế Poster báo cáo trực quan, màu sắc hài hòa, dễ đọc và chuẩn kích thước trình bày',
+      'Trực tiếp thu âm lồng tiếng vai Người Gác Trạm 1 mở đầu Trạm Kiểm Soát Nhận Thức và phân tích 3 tình huống Hồ sơ Học tập (Vật chứng 01, 02, 03)',
+      'Tham gia góp ý hoàn thiện cấu trúc truyền tải và thống nhất thông điệp đồ án cùng cả nhóm',
     ],
     personalPerspective:
       'Ignorance nguy hiểm nhất không nằm ở chỗ ta chưa được học, mà nằm ở khoảnh khắc ta chọn giữ thể diện vài giây để rồi đánh đổi bằng lỗ hổng tri thức dài hạn.',
@@ -85,21 +85,21 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'nthhuy',
     order: 2,
-    codeName: 'NTHHuy',
+    shortName: 'Hải Huy',
     fullName: 'Nguyễn Tân Hải Huy',
     studentId: '26127179',
     email: 'nthhuy2623@clc.fitus.edu.vn',
-    teamRole: 'Nhóm trưởng · Điều phối chung, Nghiên cứu 3 tầng Ignorance & Lồng tiếng',
+    teamRole: 'Nhóm trưởng · Làm Poster báo cáo, Biên bản họp & Hoàn thiện bài báo cáo',
     isLeader: true,
-    filmRole: 'Người Gác Trạm 2',
+    filmRole: 'Người Gác Trạm 2 (Phân tích Đời sống & 3 khái niệm Ignorance)',
     scriptSegments:
-      'Video dựng bằng AI + Motion Graphic: Thu âm lồng tiếng phân tích Hồ sơ Đời sống (Vật chứng 04, 05, 06) & giải mã 3 tầng Ignorance qua dẫn chứng Helen Keller, tàu Challenger và ngành thuốc lá.',
+      'Video dựng bằng AI + Motion Graphic: Thu âm lồng tiếng phân tích Hồ sơ Đời sống (Tình huống 4, 5, 6) & giải mã 3 dạng Ignorance (Helen Keller, Challenger, Thuốc lá).',
     scenesAppeared: ['Vật chứng 04', 'Vật chứng 05', 'Vật chứng 06', 'Giải mã 3 tầng Ignorance (Part 2)', 'Thông điệp kết'],
-    strengths: ['Điều phối & quản lý tiến độ nhóm', 'Nghiên cứu học thuật', 'Thiết kế Motion Graphic', 'Tổng hợp dẫn chứng lịch sử'],
+    strengths: ['Điều phối tiến độ & phân công nhóm', 'Viết biên bản & rà soát báo cáo', 'Thiết kế Poster & tổng hợp số liệu'],
     responsibilities: [
-      'Nhóm trưởng chịu trách nhiệm phân công công việc, giám sát tiến độ định kỳ và kết nối các tổ chuyên môn',
-      'Hệ thống hóa cơ sở lý thuyết 3 phân loại Invincible, Vincible và Affected Ignorance cùng dẫn chứng lịch sử',
-      'Phối hợp phân đoạn Motion Graphic giải mã 3 tầng nhận thức và thu âm lồng tiếng vai Người Gác Trạm 2',
+      'Nhóm trưởng điều phối hoạt động chung, viết biên bản họp nhóm lần 5 tổng hợp nội dung buổi họp và phân công công việc cho các thành viên',
+      'Phối hợp, hỗ trợ Nguyễn Ngọc Đan Thy rà soát, chỉnh sửa và hoàn thiện nội dung cuốn báo cáo đồ án cuối kỳ',
+      'Cùng Lương Ngọc Thành Huy và Đặng Đức Huy tổng hợp ý chính, số liệu nổi bật để thiết kế Poster báo cáo; đồng thời thu âm lồng tiếng vai Người Gác Trạm 2 (TH 4, 5, 6 & 3 tầng Ignorance)',
     ],
     personalPerspective:
       'Khi hiểu rõ ranh giới giữa cái chưa thể biết và cái cố tình lờ đi, mỗi người sẽ tự hình thành bộ lọc phản biện vững vàng trước cám dỗ và tin giả.',
@@ -108,20 +108,20 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'goat',
     order: 3,
-    codeName: 'GOAT',
+    shortName: 'Minh Hoàng',
     fullName: 'Nguyễn Minh Hoàng',
     studentId: '26127133',
     email: 'nmhoang2627@clc.fitus.edu.vn',
-    teamRole: 'Phụ trách Website báo cáo, Khảo sát sinh viên (N = 33) & Lồng tiếng kết',
-    filmRole: 'Người dẫn Vox-pop & Người Gác Trạm 3',
+    teamRole: 'Làm Website báo cáo đồ án',
+    filmRole: 'Phóng viên dẫn Vox-pop & Người Gác Trạm 3',
     scriptSegments:
-      'Video dựng bằng AI + Đồ họa: Tổng hợp khảo sát thực tế (N = 33) và ý kiến sinh viên (Vox-pop), thu âm lồng tiếng giải thích nguyên nhân tâm lý – xã hội, mở quyền Tua Ngược và dẫn thông điệp kết.',
+      'Video dựng bằng AI + Đồ họa: Tổng hợp phỏng vấn nhanh (Vox-pop), phân tích nguyên nhân cá nhân/xã hội, dẫn tua ngược và thông điệp kết.',
     scenesAppeared: ['Phóng sự Vox-pop (Part 2)', 'Giải mã Dunning-Kruger & Echo Chamber', 'Dẫn mở đầu Part 3', 'Thông điệp kết (8:30 – 9:00)'],
-    strengths: ['Thiết kế & phát triển Website trình chiếu', 'Khảo sát & phân tích dữ liệu sinh viên', 'Thu âm truyền tải thông điệp'],
+    strengths: ['Thiết kế & xây dựng Website báo cáo', 'Trực quan hóa dữ liệu khảo sát & tương tác', 'Thu âm truyền tải thông điệp kết'],
     responsibilities: [
-      'Thiết kế, xây dựng và triển khai Website báo cáo đồ án trực quan tích hợp Chế độ Trình chiếu trên lớp',
-      'Tổ chức khảo sát thực tế và chuyển hóa dữ liệu định lượng (N = 33) cùng ý kiến Vox-pop vào sản phẩm',
-      'Thu âm lồng tiếng dẫn dắt cao trào Tua Ngược Quyết Định và đúc kết thông điệp cốt lõi cuối phim',
+      'Thiết kế và xây dựng trang Web báo cáo đồ án trình bày trực quan nội dung nghiên cứu, kết quả khảo sát (N = 33) và sản phẩm của nhóm; đảm bảo giao diện gọn gàng, dễ thao tác khi thuyết trình',
+      'Tích hợp đồng bộ ấn phẩm Logo, Poster, Thẻ đeo, Video AI và triển khai đường dẫn chạy online trên Vercel phục vụ báo cáo',
+      'Thu âm lồng tiếng vai Phóng viên Vox-pop và Người Gác Trạm 3 phân tích nguyên nhân cá nhân/xã hội, mở quyền Tua Ngược và dẫn thông điệp kết',
     ],
     personalPerspective:
       'Thuật toán mạng xã hội luôn chiều chuộng những gì ta muốn nghe; chỉ có thói quen chủ động đặt câu hỏi ngược lại mới kéo ta ra khỏi buồng vang thông tin.',
@@ -130,20 +130,20 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'lnthuy',
     order: 4,
-    codeName: 'LNTHuy',
+    shortName: 'Thành Huy',
     fullName: 'Lương Ngọc Thành Huy',
     studentId: '26127172',
     email: 'lnthuy2622@clc.fitus.edu.vn',
-    teamRole: 'Lồng tiếng nhân vật trung tâm & Phát triển kịch bản tình huống',
+    teamRole: 'Làm Poster báo cáo',
     filmRole: 'Minh – Sinh viên A (Nhân vật trung tâm Học tập)',
     scriptSegments:
-      'Video dựng bằng AI + Lồng tiếng: Thu âm lời thoại xuyên suốt 3 tình huống học tập (TH 1 ngại hỏi, TH 2 thuyết trình Q&A, TH 3 lạm dụng AI) và cảnh sửa sai ở Part 3A.',
+      'Video dựng bằng AI + Lồng tiếng: Thu âm lời thoại xuyên suốt Hồ sơ Học tập (Tình huống 1 ngại hỏi, Tình huống 2 thuyết trình, Tình huống 3 lạm dụng AI) & cảnh tua ngược Part 3A.',
     scenesAppeared: ['Vật chứng 01', 'Vật chứng 02', 'Vật chứng 03', 'Tua ngược Part 3A', 'Thông điệp kết'],
-    strengths: ['Lồng tiếng biểu cảm tự nhiên', 'Xây dựng thoại sinh viên sát thực tế', 'Mô tả phân cảnh & prompt AI'],
+    strengths: ['Tổng hợp ý chính & bố cục Poster', 'Lồng tiếng biểu cảm tự nhiên', 'Thể hiện lời thoại sinh viên sát thực tế'],
     responsibilities: [
-      'Trực tiếp thu âm lồng tiếng nhân vật Minh qua cả hai trạng thái: lựa chọn mù quáng và sau khi nâng cấp nhận thức',
-      'Góp ý hoàn thiện lời thoại đời thường cho cụm bối cảnh giảng đường – thư viện',
-      'Phối hợp mô tả chi tiết bối cảnh lớp học và thư viện để tạo hình video AI đồng bộ',
+      'Phối hợp cùng Nguyễn Tân Hải Huy và Đặng Đức Huy tổng hợp ý chính, số liệu nổi bật từ bài nghiên cứu; thiết kế bố cục Poster báo cáo trực quan, màu sắc hài hòa và dễ đọc',
+      'Trực tiếp thu âm lồng tiếng nhân vật Minh – Sinh viên A xuyên suốt 3 tình huống học tập (TH 1, TH 2 thuyết trình, TH 3) và cảnh sửa sai ở Part 3A',
+      'Phối hợp rà soát nội dung trình bày để đảm bảo sự nhất quán giữa Poster và mạch kịch bản V5',
     ],
     personalPerspective:
       'Thu âm lời thoại cho nhân vật Minh giúp mình nhìn thấy chính hình ảnh quen thuộc của sinh viên tụi mình: đôi khi chỉ cần dám giơ tay hỏi ngay trên lớp là đã tháo gỡ được cả chuỗi áp lực về sau.',
@@ -152,20 +152,20 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'nndthy',
     order: 5,
-    codeName: 'NNDThy',
+    shortName: 'Đan Thy',
     fullName: 'Nguyễn Ngọc Đan Thy',
     studentId: '26127450',
     email: 'nndthy2619@clc.fitus.edu.vn',
-    teamRole: 'Thư ký biên bản, Quản lý hồ sơ & Lồng tiếng phản biện',
+    teamRole: 'Làm Slide báo cáo & Rà soát hoàn thiện bài báo cáo',
     filmRole: 'Nam – Sinh viên B (Bạn học / Người phản biện)',
     scriptSegments:
-      'Video dựng bằng AI + Lồng tiếng: Thu âm vai bạn học thúc giục hỏi bài (TH1), người đặt 2 câu hỏi phân tầng kiến thức (TH2), người cảnh báo lạm dụng AI (TH3) & phân đoạn Part 3A.',
+      'Video dựng bằng AI + Lồng tiếng: Thu âm vai bạn học (TH 1), đặt 2 câu hỏi thuyết trình (TH 2), cảnh báo lạm dụng AI (TH 3) & cảnh tua ngược Part 3A.',
     scenesAppeared: ['Vật chứng 01', 'Vật chứng 02', 'Vật chứng 03', 'Tua ngược Part 3A', 'Thông điệp kết'],
-    strengths: ['Tư duy phản biện', 'Soạn thảo biểu mẫu & biên bản', 'Quản lý tài liệu lưu trữ'],
+    strengths: ['Chắt lọc nội dung & thiết kế Slide thuyết trình', 'Rà soát biên tập bài báo cáo đồ án', 'Lồng tiếng đối trọng phản biện'],
     responsibilities: [
-      'Thu âm lồng tiếng vai Nam tạo đối trọng phản biện trực tiếp trong cả 3 vật chứng học tập',
-      'Tổng hợp biên bản họp nhóm định kỳ và chuẩn hóa hệ thống biểu mẫu quản trị',
-      'Quản lý cây thư mục chia sẻ tài liệu trực tuyến của nhóm',
+      'Phối hợp cùng Phạm Khánh Hưng và Phương Mạnh Hùng chắt lọc nội dung trọng tâm từ đồ án, thiết kế bộ Slide thuyết trình mạch lạc, trực quan và đồng bộ phong cách',
+      'Phối hợp trực tiếp cùng Nhóm trưởng Nguyễn Tân Hải Huy rà soát, chỉnh sửa và hoàn thiện nội dung bài báo cáo đồ án cuối kỳ',
+      'Thu âm lồng tiếng vai Nam – Sinh viên B trong Hồ sơ Học tập (TH 1, TH 2 đặt 2 câu hỏi, TH 3 và cảnh tua ngược Part 3A)',
     ],
     personalPerspective:
       'Một người bạn học tốt không phải người gật đầu cho qua mọi sự đại khái, mà là người dám nhắc bạn kiểm tra lại nguồn trích dẫn trước khi nhấn nút nộp bài.',
@@ -174,20 +174,20 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'pkhung',
     order: 6,
-    codeName: 'PKHung',
+    shortName: 'Khánh Hưng',
     fullName: 'Phạm Khánh Hưng',
     studentId: '26127156',
     email: 'pkhung2632@clc.fitus.edu.vn',
-    teamRole: 'Xây dựng prompt bối cảnh AI & Lồng tiếng đa tuyến nhân vật',
-    filmRole: 'Giảng viên (TH1) · Sinh viên tìm khóa học (TH5) · Nạn nhân buổi tiệc (TH6)',
+    teamRole: 'Làm Slide báo cáo',
+    filmRole: 'Giảng viên (TH1) · Người tìm khóa học (TH5) · Nạn nhân (TH6)',
     scriptSegments:
-      'Video dựng bằng AI + Lồng tiếng: Đảm nhận giọng lồng tiếng cho 3 tuyến nhân vật khác nhau ở TH1, TH5, TH6 và phân đoạn kiểm tra pháp lý hợp đồng ở Part 3B.',
+      'Video dựng bằng AI + Lồng tiếng: Đảm nhận giọng lồng tiếng cho Giảng viên (TH1), Người tìm khóa học (TH5), Nạn nhân (TH6) & cảnh tua ngược Part 3B.',
     scenesAppeared: ['Vật chứng 01', 'Vật chứng 05', 'Vật chứng 06', 'Tua ngược Part 3B', 'Thông điệp kết'],
-    strengths: ['Biến hóa đa dạng giọng lồng tiếng', 'Thiết kế prompt bối cảnh AI', 'Điều phối tiến độ phân cảnh'],
+    strengths: ['Chắt lọc nội dung & dàn trang Slide', 'Biến hóa đa dạng giọng lồng tiếng', 'Hỗ trợ chuẩn bị thuyết trình nhóm'],
     responsibilities: [
-      'Trực tiếp thu âm lồng tiếng 3 tuyến nhân vật có màu sắc tâm lý trái ngược ở cả học đường lẫn đời sống xã hội',
-      'Xây dựng mô tả khung cảnh và prompt tạo hình đồng nhất cho giảng đường, quán cà phê và phòng tiệc bằng công cụ AI',
-      'Phối hợp kiểm soát tiến độ dựng cảnh AI và thu âm khớp nhịp từng phân đoạn',
+      'Phối hợp cùng Nguyễn Ngọc Đan Thy và Phương Mạnh Hùng chắt lọc nội dung trọng tâm từ đồ án, thiết kế bộ Slide thuyết trình mạch lạc, trực quan và đồng bộ phong cách',
+      'Trực tiếp thu âm lồng tiếng 3 tuyến nhân vật khác nhau: Giảng viên (TH1), Người tìm khóa học tiếng Anh (TH5), Nạn nhân buổi tiệc (TH6) và cảnh kiểm tra pháp lý hợp đồng ở Part 3B',
+      'Hỗ trợ rà soát tính mạch lạc giữa Slide báo cáo và mạch dẫn thuyết trình trên lớp',
     ],
     personalPerspective:
       'Những chiếc bẫy hợp đồng mù mờ luôn đánh vào tâm lý nôn nóng muốn đi đường tắt; chậm lại một nhịp để đọc kỹ điều khoản chính là kỹ năng tự vệ thiết thực nhất.',
@@ -196,20 +196,20 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'hpthe',
     order: 7,
-    codeName: 'HPThe',
+    shortName: 'Phương Thế',
     fullName: 'Huỳnh Phương Thế',
     studentId: '26127430',
     email: 'hpthe2606@clc.fitus.edu.vn',
-    teamRole: 'Thiết kế ấn phẩm truyền thông & Lồng tiếng tình huống xã hội',
-    filmRole: 'Người dùng MXH chia sẻ tin giả (TH4) · Kẻ mồi chào đa cấp (TH5)',
+    teamRole: 'Làm Video báo cáo đồ án (Video AI & Hậu kỳ)',
+    filmRole: 'Người dùng MXH chia sẻ tin giả (TH4 & Part 3B) · Kẻ mồi chào đa cấp (TH5)',
     scriptSegments:
-      'Video dựng bằng AI + Lồng tiếng: Thu âm thể hiện tâm lý hoảng hốt chia sẻ tin giả chưa kiểm chứng (TH4 & sửa sai ở Part 3B) và giọng kẻ mồi chào khóa học đa cấp (TH5).',
+      'Video dựng bằng AI + Lồng tiếng: Thu âm vai Bạn A share tin giả (TH4 & Part 3B) và Kẻ mồi chào khóa học đa cấp (TH5), đồng thời trực tiếp dựng & hoàn thiện Video báo cáo.',
     scenesAppeared: ['Vật chứng 04', 'Vật chứng 05', 'Tua ngược Part 3B', 'Thông điệp kết'],
-    strengths: ['Thiết kế nhận diện trực quan', 'Nắm bắt tâm lý mạng xã hội', 'Lồng tiếng đối kháng sắc nét'],
+    strengths: ['Xây dựng kịch bản & dựng Video bằng AI', 'Hòa âm lồng tiếng & chỉnh sửa hậu kỳ', 'Lồng tiếng đối kháng sắc nét'],
     responsibilities: [
-      'Tham gia thiết kế bộ nhận diện trực quan (Logo, Poster, Biểu trưng đội hình & Thẻ đeo nhóm)',
-      'Thu âm lồng tiếng thể hiện hai lát cắt điển hình của tin giả mạng xã hội và chiêu trò thao túng tâm lý FOMO',
-      'Hỗ trợ căn chỉnh bố cục hình ảnh minh họa và khung hình cho báo cáo',
+      'Phụ trách làm Video báo cáo đồ án: xây dựng kịch bản ngắn gọn, dựng video bằng công cụ AI và chỉnh sửa video minh họa nội dung nghiên cứu; đảm bảo âm thanh lồng tiếng, hình ảnh rõ nét và truyền tải đúng thông điệp của nhóm',
+      'Tổng hợp các bản thu âm lồng tiếng của 8 thành viên và đồng bộ trọn vẹn vào bản xuất Video hoàn chỉnh',
+      'Thu âm lồng tiếng hai nhân vật trọng tâm ở Hồ sơ Đời sống: Bạn A chia sẻ tin giả (TH4 & sửa sai ở Part 3B) và Kẻ mồi chào đa cấp (TH5)',
     ],
     personalPerspective:
       'Trên mạng xã hội, thiện chí muốn cảnh báo bạn bè nếu thiếu bước kiểm chứng nguồn tin chính thống cũng có thể vô tình tiếp tay cho tin giả lan rộng.',
@@ -218,20 +218,20 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'pmhung',
     order: 8,
-    codeName: 'PMHung',
+    shortName: 'Mạnh Hùng',
     fullName: 'Phương Mạnh Hùng',
     studentId: '26127145',
     email: 'pmhung2631@clc.fitus.edu.vn',
-    teamRole: 'Dựng Video AI, Xử lý Âm thanh Lồng tiếng & Hậu kỳ đồng bộ',
-    filmRole: 'Người bạn tỉnh táo (TH4) · Kẻ xấu bỏ thuốc (TH6) · Nhân vật cảnh giác (Part 3B)',
+    teamRole: 'Làm Slide báo cáo',
+    filmRole: 'Người bạn tỉnh táo (TH4) · Kẻ xấu bỏ thuốc (TH6) · Nạn nhân cảnh giác (Part 3B)',
     scriptSegments:
-      'Video dựng bằng AI + Lồng tiếng: Thu âm vai người bạn đặt câu hỏi kiểm chứng nguồn báo chính thống (TH4), giọng phản diện cảnh báo hiểm họa (TH6) và thông điệp tự bảo vệ ở Part 3B.',
+      'Video dựng bằng AI + Lồng tiếng: Thu âm vai Bạn B cảnh báo kiểm chứng (TH4), Kẻ xấu (TH6) & cảnh tua ngược giữ cảnh giác an toàn cá nhân ở Part 3B.',
     scenesAppeared: ['Vật chứng 04', 'Vật chứng 06', 'Tua ngược Part 3B', 'Thông điệp kết'],
-    strengths: ['Dựng video AI & hòa âm lồng tiếng', 'Xử lý kỹ xảo & đồng bộ phụ đề', 'Kỹ thuật sản xuất hậu kỳ'],
+    strengths: ['Thiết kế Slide thuyết trình trực quan', 'Chắt lọc luận điểm báo cáo', 'Lồng tiếng phân vai đối lập'],
     responsibilities: [
-      'Phối hợp dựng phân cảnh bằng công cụ AI, hòa âm khớp lời thoại thu âm của 8 thành viên và xuất bản video HD',
-      'Hỗ trợ xử lý hiệu ứng âm thanh, căn chỉnh nhịp chuyển cảnh cho các phân đoạn Tua Ngược',
-      'Thu âm lồng tiếng tuyến vai đối lập giữa sự tỉnh táo kiểm chứng (TH4) và tình huống cảnh giác an toàn cá nhân (TH6)',
+      'Phối hợp cùng Nguyễn Ngọc Đan Thy và Phạm Khánh Hưng chắt lọc nội dung trọng tâm từ đồ án, thiết kế bộ Slide thuyết trình mạch lạc, trực quan, đồng bộ phong cách và hỗ trợ tốt cho phần trình bày của nhóm',
+      'Thu âm lồng tiếng vai Bạn B cảnh báo kiểm chứng nguồn tin (TH4), Kẻ xấu (TH6) và thông điệp cảnh giác tự bảo vệ ở Part 3B',
+      'Phối hợp kiểm tra tính đồng nhất nội dung giữa Slide thuyết trình và Website báo cáo',
     ],
     personalPerspective:
       'Công nghệ cho ta công cụ tìm kiếm sự thật trong tích tắc, nhưng chính ý thức cảnh giác và kỷ luật cá nhân mới quyết định sự an toàn của mỗi người.',

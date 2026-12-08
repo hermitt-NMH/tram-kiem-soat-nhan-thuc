@@ -144,14 +144,14 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                 onClick={() => onSelectMember(prevMember.id)}
               >
                 <ArrowLeft size={15} aria-hidden="true" />
-                {prevMember.codeName}
+                {prevMember.shortName}
               </button>
               <button
                 type="button"
                 className="btn btn--secondary btn--compact"
                 onClick={() => onSelectMember(nextMember.id)}
               >
-                {nextMember.codeName}
+                {nextMember.shortName}
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
             </div>
@@ -173,7 +173,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                     0{m.order}
                     {m.isLeader ? ' ★' : ''}
                   </span>
-                  <span className="pc-dossier-tab-name">{m.codeName}</span>
+                  <span className="pc-dossier-tab-name">{m.shortName}</span>
                 </button>
               );
             })}
@@ -188,7 +188,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                   src={activeMember.avatarPath}
                   alt={`Ảnh chân dung ${activeMember.fullName}`}
                   variant="member"
-                  codeTag={activeMember.codeName}
+                  codeTag={activeMember.shortName}
                   sublabel={activeMember.filmRole}
                 />
               </div>
@@ -203,8 +203,10 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                     marginBottom: '10px',
                   }}
                 >
-                  <span className="evidence-code">Thành viên 0{activeMember.order}</span>
-                  <span className="meta-pill meta-pill--accent">{activeMember.codeName}</span>
+                  <span className="evidence-code">MSSV {activeMember.studentId}</span>
+                  {activeMember.isLeader && (
+                    <span className="meta-pill meta-pill--accent">Nhóm trưởng</span>
+                  )}
                   <span
                     className={`pc-member-track ${
                       activeIsKeeper ? 'pc-member-track--keeper' : 'pc-member-track--actor'
@@ -413,7 +415,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                           src={member.avatarPath}
                           alt={`Chân dung ${member.fullName}`}
                           variant="member"
-                          codeTag={member.codeName}
+                          codeTag={member.shortName}
                           sublabel={member.filmRole}
                         />
                       </div>
@@ -429,8 +431,10 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                           flexWrap: 'wrap',
                         }}
                       >
-                        <span className="evidence-code">TV-0{member.order}</span>
-                        <span className="meta-pill meta-pill--accent">{member.codeName}</span>
+                        <span className="evidence-code">MSSV {member.studentId}</span>
+                        {member.isLeader && (
+                          <span className="meta-pill meta-pill--accent">Nhóm trưởng</span>
+                        )}
                       </div>
 
                       <span
@@ -492,8 +496,8 @@ export const MembersPage: React.FC<MembersPageProps> = ({
               <thead>
                 <tr>
                   <th>STT</th>
-                  <th>Mã / Họ tên</th>
-                  <th>Vai trò trong nhóm</th>
+                  <th>Họ và tên / MSSV</th>
+                  <th>Phụ trách chính trong nhóm</th>
                   <th>Vai lồng tiếng Kịch bản V5</th>
                   <th>Phân đoạn đảm nhận</th>
                   <th>Hồ sơ</th>
@@ -505,10 +509,10 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                     <td data-label="STT" className="mono">
                       0{m.order}
                     </td>
-                    <td data-label="Mã / Họ tên">
-                      <strong>{m.codeName}</strong>
-                      <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 400 }}>
-                        {m.fullName}
+                    <td data-label="Họ và tên">
+                      <strong>{m.fullName}</strong>
+                      <div className="mono" style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 400 }}>
+                        MSSV {m.studentId}{m.isLeader ? ' · Nhóm trưởng' : ''}
                       </div>
                     </td>
                     <td data-label="Vai trò nhóm">{m.teamRole}</td>

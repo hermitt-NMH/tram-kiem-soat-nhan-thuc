@@ -355,7 +355,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       onClick={() => onNavigate('members', m.id)}
                     >
                       <span className="mono vs-roster-chip-num">0{m.order}</span>
-                      <span>{m.codeName}</span>
+                      <span>{m.shortName}</span>
                     </button>
                   ))}
                 </div>

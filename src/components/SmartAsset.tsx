@@ -371,7 +371,7 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
   }
 
   if (variant === 'member') {
-    const initials = (codeTag || label || 'TV').slice(0, 8);
+    const initials = (codeTag || label || 'Thành viên').slice(0, 18);
     const [roleLine1, roleLine2] = sublabel ? splitSvgLines(sublabel, 34) : [''];
     return (
       <svg
@@ -446,16 +446,16 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
         <circle cx="200" cy="100" r="16.5" fill="#124E5B" />
         <path d="M170 142 C176 123, 224 123, 230 142" fill="#124E5B" />
 
-        {/* Code Tag Stamp */}
-        <rect x="132" y="176" width="136" height="32" rx="6" fill="#124E5B" />
+        {/* Name Stamp */}
+        <rect x="104" y="176" width="192" height="32" rx="6" fill="#124E5B" />
         <text
           x="200"
           y="197"
           textAnchor="middle"
           fill="#F7F5F0"
-          fontFamily="JetBrains Mono, monospace"
-          fontWeight="600"
-          fontSize="14.5"
+          fontFamily="Be Vietnam Pro, sans-serif"
+          fontWeight="700"
+          fontSize="14"
         >
           {initials}
         </text>

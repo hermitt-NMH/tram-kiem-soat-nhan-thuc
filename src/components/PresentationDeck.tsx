@@ -286,8 +286,8 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
                       className="mono"
                       style={{ fontSize: '0.78rem', color: 'var(--accent-primary)', fontWeight: 700 }}
                     >
-                      {m.studentId} · {m.codeName}
-                      {m.isLeader ? ' ★' : ''}
+                      MSSV {m.studentId}
+                      {m.isLeader ? ' · Nhóm trưởng ★' : ''}
                     </div>
                     <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: '3px' }}>
                       {m.fullName}
@@ -830,7 +830,7 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
                 </p>
                 <div className="mk-crew-signoff">
                   <Users size={14} aria-hidden="true" />
-                  <span>{teamMembers.map((m) => m.codeName).join(' · ')}</span>
+                  <span>{teamMembers.map((m) => m.fullName).join(' · ')}</span>
                 </div>
               </div>
             </div>

@@ -175,8 +175,8 @@ export const GovernancePage: React.FC = () => {
                               {m.studentId}
                             </td>
                             <td data-label="Thành viên">
-                              {m.fullName} ({m.codeName})
-                              {m.isLeader ? ' — Nhóm trưởng' : ''}
+                              {m.fullName}
+                              {m.isLeader ? ' (Nhóm trưởng)' : ''}
                             </td>
                             <td data-label="Email" className="pc-break-cell">{m.email}</td>
                             <td data-label="Vai trò">{m.teamRole}</td>

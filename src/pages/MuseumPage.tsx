@@ -40,7 +40,7 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
     endRatio: 45 / 540,
     focusScope: 'Mở hồ sơ Trạm Kiểm Soát bằng hình ảnh dựng AI & giới thiệu 6 vật chứng (VC-01 – VC-06)',
     crew: [
-      { code: 'DDHuy', role: 'Lồng tiếng Người Gác Trạm 1 — Dẫn chuyện mở đầu' },
+      { code: 'Đặng Đức Huy', role: 'Lồng tiếng Người Gác Trạm 1 — Dẫn chuyện mở đầu' },
       { code: '8 thành viên', role: 'Giới thiệu đội hình dựng Video AI & lồng tiếng' },
     ],
   },
@@ -50,10 +50,10 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
     endRatio: 270 / 540,
     focusScope: 'Tái hiện bằng Video AI: Hồ sơ Học tập (VC-01 – VC-03) & Hồ sơ Đời sống (VC-04 – VC-06)',
     crew: [
-      { code: 'DDHuy', role: 'Lồng tiếng Người Gác Trạm 1 (VC-01 – VC-03)' },
-      { code: 'NTHHuy', role: 'Lồng tiếng Người Gác Trạm 2 (VC-04 – VC-06)' },
-      { code: 'LNTHuy · NNDThy', role: 'Lồng tiếng nhân vật Hồ sơ Học tập' },
-      { code: 'PKHung · HPThe · PMHung', role: 'Lồng tiếng Giảng viên & Hồ sơ Đời sống' },
+      { code: 'Đặng Đức Huy', role: 'Lồng tiếng Người Gác Trạm 1 (VC-01 – VC-03)' },
+      { code: 'Nguyễn Tân Hải Huy', role: 'Lồng tiếng Người Gác Trạm 2 (VC-04 – VC-06)' },
+      { code: 'Thành Huy · Đan Thy', role: 'Lồng tiếng nhân vật Hồ sơ Học tập' },
+      { code: 'Khánh Hưng · Phương Thế · Mạnh Hùng', role: 'Lồng tiếng Giảng viên & Hồ sơ Đời sống' },
     ],
   },
   {
@@ -62,8 +62,8 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
     endRatio: 405 / 540,
     focusScope: 'Vox-pop khảo sát sinh viên · Motion Graphic 3 tầng Ignorance (Helen Keller, Challenger, thuốc lá) · Dunning-Kruger',
     crew: [
-      { code: 'GOAT', role: 'Lồng tiếng Phóng viên Vox-pop & Giải mã tâm lý – xã hội' },
-      { code: 'NTHHuy', role: 'Lồng tiếng Người Gác Trạm 2 & Đồ họa 3 tầng Ignorance' },
+      { code: 'Nguyễn Minh Hoàng', role: 'Lồng tiếng Phóng viên Vox-pop & Giải mã tâm lý – xã hội' },
+      { code: 'Nguyễn Tân Hải Huy', role: 'Lồng tiếng Người Gác Trạm 2 & Đồ họa 3 tầng Ignorance' },
     ],
   },
   {
@@ -72,9 +72,9 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
     endRatio: 1,
     focusScope: 'Hiệu ứng Tua ngược Video AI Part 3A (Học tập) & Part 3B (Đời sống) · Thông điệp kết',
     crew: [
-      { code: 'GOAT', role: 'Lồng tiếng Người Gác Trạm 3 — Mở quyền Tua Ngược & Dẫn kết' },
-      { code: 'LNTHuy · NNDThy', role: 'Lồng tiếng sửa sai Part 3A (Học tập)' },
-      { code: 'PKHung · HPThe · PMHung', role: 'Lồng tiếng sửa sai Part 3B (Đời sống)' },
+      { code: 'Nguyễn Minh Hoàng', role: 'Lồng tiếng Người Gác Trạm 3 — Mở quyền Tua Ngược & Dẫn kết' },
+      { code: 'Thành Huy · Đan Thy', role: 'Lồng tiếng sửa sai Part 3A (Học tập)' },
+      { code: 'Khánh Hưng · Phương Thế · Mạnh Hùng', role: 'Lồng tiếng sửa sai Part 3B (Đời sống)' },
       { code: 'Đủ 8 thành viên', role: 'Thu âm đồng thanh thông điệp kết' },
     ],
   },
@@ -697,7 +697,7 @@ export const MuseumPage: React.FC = () => {
 
                 <div className="mk-final-plaque">
                   <span className="mk-final-speaker">
-                    Lời dẫn khép lại từ Người Gác Trạm 3 (Nguyễn Minh Hoàng – GOAT) & Tập thể 8 thành viên
+                    Lời dẫn khép lại từ Người Gác Trạm 3 (Nguyễn Minh Hoàng) & Tập thể 8 thành viên
                   </span>
                   <p className="mk-final-lead-quote">
                     “Chúng ta không thể chọn nơi mình sinh ra để tránh mọi giới hạn ban đầu, nhưng chúng ta hoàn toàn có quyền chọn cách mình đối diện với sự thật. Đừng biến ‘không biết’ thành tấm khiên che giấu sự lười biếng, cũng đừng để cái tôi biến bạn thành kẻ mù quáng giữa thời đại thừa mứa thông tin.”

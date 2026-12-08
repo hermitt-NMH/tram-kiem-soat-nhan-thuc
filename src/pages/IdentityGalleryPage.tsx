@@ -124,11 +124,11 @@ export const IdentityGalleryPage: React.FC = () => {
     id: `mem-photo-${m.id}`,
     category: 'member' as const,
     categoryLabel: 'Chân dung thành viên',
-    title: `${m.codeName} — ${m.fullName}`,
+    title: m.fullName,
     dateLabel: m.filmRole,
     contextNote: `Đặt ảnh chân dung tại public/assets/members/${m.id}.jpg để tự động hiển thị.`,
     imagePath: m.avatarPath,
-    codeTag: m.codeName,
+    codeTag: m.shortName,
   }));
 
   const allGalleryItems = [
@@ -424,8 +424,8 @@ export const IdentityGalleryPage: React.FC = () => {
                     aria-pressed={isFlipped}
                     aria-label={
                       isFlipped
-                        ? `Đang xem mặt sau thẻ đeo của ${badgeMember.codeName}. Bấm để lật sang mặt trước.`
-                        : `Đang xem mặt trước thẻ đeo của ${badgeMember.codeName}. Bấm để lật sang mặt sau.`
+                        ? `Đang xem mặt sau thẻ đeo của ${badgeMember.fullName}. Bấm để lật sang mặt trước.`
+                        : `Đang xem mặt trước thẻ đeo của ${badgeMember.fullName}. Bấm để lật sang mặt sau.`
                     }
                     onClick={() => setBadgeSide((prev) => (prev === 'front' ? 'back' : 'front'))}
                   >
@@ -435,7 +435,7 @@ export const IdentityGalleryPage: React.FC = () => {
                         {showCustomFront ? (
                           <img
                             src={projectMeta.brandAssets.badgeFrontImage}
-                            alt={`Thiết kế thẻ đeo mặt trước của ${badgeMember.codeName}`}
+                            alt={`Thiết kế thẻ đeo mặt trước của ${badgeMember.fullName}`}
                             onError={() =>
                               setCustomBadgeFailed((prev) => ({ ...prev, front: true }))
                             }
@@ -481,9 +481,9 @@ export const IdentityGalleryPage: React.FC = () => {
                                 <SmartAsset
                                   key={badgeMember.id}
                                   src={badgeMember.avatarPath}
-                                  alt={badgeMember.codeName}
+                                  alt={badgeMember.fullName}
                                   variant="member"
-                                  codeTag={badgeMember.codeName}
+                                  codeTag={badgeMember.shortName}
                                 />
                               </div>
 
@@ -507,7 +507,8 @@ export const IdentityGalleryPage: React.FC = () => {
                                     marginTop: '2px',
                                   }}
                                 >
-                                  {badgeMember.codeName} · MSSV {badgeMember.studentId}
+                                  MSSV {badgeMember.studentId}
+                                  {badgeMember.isLeader ? ' · Nhóm trưởng' : ''}
                                 </div>
                                 <div
                                   style={{
@@ -555,7 +556,7 @@ export const IdentityGalleryPage: React.FC = () => {
                         {showCustomBack ? (
                           <img
                             src={projectMeta.brandAssets.badgeBackImage}
-                            alt={`Thiết kế thẻ đeo mặt sau của ${badgeMember.codeName}`}
+                            alt={`Thiết kế thẻ đeo mặt sau của ${badgeMember.fullName}`}
                             onError={() =>
                               setCustomBadgeFailed((prev) => ({ ...prev, back: true }))
                             }
@@ -632,7 +633,7 @@ export const IdentityGalleryPage: React.FC = () => {
                     }`}
                     onClick={() => setSelectedBadgeMemberId(m.id)}
                   >
-                    {m.order}. {m.codeName}
+                    {m.order}. {m.shortName}
                   </button>
                 ))}
               </div>
