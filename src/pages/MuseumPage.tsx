@@ -683,16 +683,21 @@ export const MuseumPage: React.FC = () => {
 
             <div className="mk-editorial-column">
               <div className="mk-poster-thesis-card">
-                <h3>Ý tưởng truyền tải trên Poster & Khúc kết phim</h3>
+                <h3>Ý tưởng thị giác Poster “IGNORANCE — CAN I OVERCOME IT?” & Khúc kết</h3>
                 <p>
-                  Poster được định hướng xoay quanh sự đối lập giữa{' '}
-                  <strong>vòng quét dữ liệu tức thời (0,3 giây)</strong> và{' '}
-                  <strong>6 vật chứng đời thường</strong> nơi con người tự khóa cánh cửa nhận thức của chính mình vì sợ quê, lười kiểm tra hoặc cố tình làm ngơ.
+                  Poster khắc họa <strong>bức tường đá IGNORANCE</strong> sừng sững phía trước được
+                  chinh phục qua <strong>3 tầng bậc thang nhận thức</strong> nối tiếp:{' '}
+                  <strong>THE NATURE</strong> (hiểu bản chất 3 tầng thiếu hiểu biết) →{' '}
+                  <strong>THE PRACTICE</strong> (rèn thực hành đọc chéo nguồn & kiểm chứng) →{' '}
+                  <strong>THE SOLUTION</strong> (đảo ngược ưu tiên hướng tới ánh bình minh tri
+                  thức), khép lại bằng câu hỏi tự vấn <strong>“CAN I OVERCOME IT?”</strong> —
+                  khớp trọn vẹn với 100% sinh viên khảo sát (N = 33) đồng thuận rằng sự thiếu hiểu
+                  biết hoàn toàn có thể vượt qua.
                 </p>
 
                 <div className="mk-final-plaque">
                   <span className="mk-final-speaker">
-                    Lời dẫn khép lại từ Người Gác Trạm 3 (GOAT) & Tập thể 8 thành viên
+                    Lời dẫn khép lại từ Người Gác Trạm 3 (Nguyễn Minh Hoàng – GOAT) & Tập thể 8 thành viên
                   </span>
                   <p className="mk-final-lead-quote">
                     “Chúng ta không thể chọn nơi mình sinh ra để tránh mọi giới hạn ban đầu, nhưng chúng ta hoàn toàn có quyền chọn cách mình đối diện với sự thật. Đừng biến ‘không biết’ thành tấm khiên che giấu sự lười biếng, cũng đừng để cái tôi biến bạn thành kẻ mù quáng giữa thời đại thừa mứa thông tin.”
@@ -700,12 +705,8 @@ export const MuseumPage: React.FC = () => {
                   <p className="mk-final-core-message">“{projectMeta.coreMessage}”</p>
                   <div className="mk-crew-signoff">
                     <Users size={14} aria-hidden="true" />
-                    <span>{teamMembers.map((m) => m.codeName).join(' · ')}</span>
+                    <span>{teamMembers.map((m) => m.fullName).join(' · ')}</span>
                   </div>
-                </div>
-
-                <div className="mk-poster-handoff-note">
-                  <strong>Tích hợp nhanh cho Tổ thiết kế Poster:</strong> Lưu tệp thiết kế hoàn chỉnh thành <code>public/assets/poster/poster-chinh-thuc.jpg</code> để hiển thị trực tiếp tại khung bên cạnh và trong Chế độ Trình chiếu.
                 </div>
               </div>
             </div>

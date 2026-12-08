@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Check, Compass, Menu, MonitorPlay, X } from 'lucide-react';
+import { Check, Menu, MonitorPlay, X } from 'lucide-react';
 import { projectMeta } from '../data/teamData';
 import { useScrollProgress } from '../hooks/useMotion';
 
@@ -153,8 +153,16 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => handleSelect('overview')}
             aria-label="Về trang Tổng quan Yêu Khoa Học Chọn Tự Nhiên"
           >
-            <span className="brand-mark" aria-hidden="true">
-              <Compass size={19} />
+            <span
+              className="brand-mark"
+              aria-hidden="true"
+              style={{ backgroundColor: '#060911', overflow: 'hidden', padding: '2px' }}
+            >
+              <img
+                src={projectMeta.brandAssets.logoOriginal}
+                alt=""
+                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+              />
             </span>
             <span className="brand-text-wrap">
               <span className="brand-title">{projectMeta.teamName}</span>

@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { projectMeta, teamMembers } from '../data/teamData';
 import { evidenceItems } from '../data/evidenceData';
-import { SmartAsset } from '../components/SmartAsset';
 import type { RouteKey } from '../components/Header';
 import '../styles/visual-story.css';
 
@@ -31,6 +30,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 }) => {
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
   const [previewMode, setPreviewMode] = useState<PreviewMode>('blind');
+  const [teamArtMode, setTeamArtMode] = useState<'chibi' | 'hcmus'>('chibi');
   const [scanBarStyle, setScanBarStyle] = useState<{ top: number; height: number; ready: boolean }>({
     top: 8,
     height: 36,
@@ -363,20 +363,68 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             </div>
 
             <div className="surface-card vs-team-photo-card">
-              <div className="vs-team-photo-frame">
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '8px',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <div className="filter-bar" role="group" aria-label="Chọn hình minh họa nhóm">
+                  <button
+                    type="button"
+                    className={`tab-btn ${teamArtMode === 'chibi' ? 'tab-btn--active' : ''}`}
+                    style={{ minHeight: '38px', padding: '6px 12px', fontSize: '0.82rem' }}
+                    onClick={() => setTeamArtMode('chibi')}
+                  >
+                    Biểu trưng 8 thành viên
+                  </button>
+                  <button
+                    type="button"
+                    className={`tab-btn ${teamArtMode === 'hcmus' ? 'tab-btn--active' : ''}`}
+                    style={{ minHeight: '38px', padding: '6px 12px', fontSize: '0.82rem' }}
+                    onClick={() => setTeamArtMode('hcmus')}
+                  >
+                    Trường ĐH KHTN (HCMUS)
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className="vs-team-photo-frame"
+                style={{
+                  backgroundColor: teamArtMode === 'chibi' ? '#070B14' : '#EAF3FC',
+                  aspectRatio: teamArtMode === 'chibi' ? '1 / 1' : '16 / 10',
+                }}
+              >
                 <div className="vs-team-photo-zoom">
-                  <SmartAsset
-                    src={projectMeta.brandAssets.teamHeroPhoto}
-                    alt={`Ảnh tập thể nhóm ${projectMeta.teamName}`}
-                    variant="gallery"
-                    label="Ảnh tập thể 8 thành viên Yêu Khoa Học Chọn Tự Nhiên"
-                    sublabel="public/assets/gallery/anh-tap-the-chinh.jpg"
+                  <img
+                    src={
+                      teamArtMode === 'chibi'
+                        ? projectMeta.brandAssets.teamIllustration
+                        : projectMeta.brandAssets.campusIllustration
+                    }
+                    alt={
+                      teamArtMode === 'chibi'
+                        ? `Biểu trưng minh họa 8 thành viên nhóm ${projectMeta.teamName}`
+                        : 'Trường Đại học Khoa học Tự nhiên — ĐHQG TP.HCM (HCMUS)'
+                    }
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: teamArtMode === 'chibi' ? 'contain' : 'cover',
+                      display: 'block',
+                    }}
                   />
                 </div>
               </div>
               <div className="vs-team-photo-footer">
-                <span style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-                  Đội hình nghiên cứu, khảo sát, dựng video AI và lồng tiếng.
+                <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                  {teamArtMode === 'chibi'
+                    ? 'Biểu trưng minh họa 8 thành viên (7 nam, 1 nữ) & trợ lý AI (ảnh chụp thật sẽ bổ sung sau).'
+                    : `${projectMeta.faculty} — ${projectMeta.institution}.`}
                 </span>
                 <button
                   type="button"
@@ -420,12 +468,12 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       <BookOpenCheck size={20} color="var(--accent-primary)" aria-hidden="true" />
                     </div>
                     <h3 style={{ margin: 0 }}>
-                      Cơ sở lý thuyết 3 tầng Ignorance & Khảo sát sinh viên
+                      Cơ sở lý thuyết 3 tầng Ignorance & Khảo sát thực tế (N = 33)
                     </h3>
                     <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
                       Phân tích ranh giới giữa <em>Invincible</em>, <em>Vincible</em> và{' '}
                       <em>Affected Ignorance</em> qua 3 dẫn chứng lịch sử, sơ đồ nhân quả 6 nguyên
-                      nhân – 3 bước giải pháp cùng dữ liệu khảo sát và góc nhìn Vox-pop sinh viên.
+                      nhân – 3 bước giải pháp cùng toàn bộ 8 câu hỏi khảo sát sinh viên (N = 33).
                     </p>
                   </div>
 
@@ -437,7 +485,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       </li>
                       <li>
                         <span className="vs-deliverable-dot" aria-hidden="true" />
-                        <span>Sơ đồ nhân quả tương tác & Tổng hợp góc nhìn Vox-pop sinh viên</span>
+                        <span>Khảo sát N = 33 (94% dùng AI chưa kiểm · 69,7% sợ mất mặt · 100% tin thay đổi được)</span>
                       </li>
                     </ul>
                     <div className="vs-journey-actions">

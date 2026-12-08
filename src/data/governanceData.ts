@@ -5,7 +5,7 @@ export interface GalleryPhoto {
   title: string;
   dateLabel: string;
   contextNote: string;
-  imagePath: string; // Đường dẫn file ảnh thật khi nhóm bổ sung vào public/assets/gallery/
+  imagePath: string; // Đường dẫn file ảnh thật trong public/assets/gallery/
   aspectRatio: '16/10' | '4/3' | '4/5';
 }
 
@@ -13,10 +13,10 @@ export const charterData = {
   documentTitle: 'HỢP ĐỒNG & BIÊN BẢN THÀNH LẬP NHÓM',
   effectiveDate: 'Học kỳ thực hiện đồ án Kỹ năng mềm (2026 – 2027)',
   purposeStatement:
-    'Văn bản xác lập nguyên tắc phối hợp, kế hoạch giao tiếp, cơ chế thưởng – phạt và thang đánh giá chéo được thống nhất bởi 8 thành viên nhóm YÊU KHOA HỌC CHỌN TỰ NHIÊN ngay từ buổi họp thành lập đầu tiên.',
+    'Văn bản xác lập nguyên tắc phối hợp, kế hoạch giao tiếp, cơ chế thưởng – phạt và thang đánh giá chéo được thống nhất bởi 8 thành viên nhóm YÊU KHOA HỌC CHỌN TỰ NHIÊN (Khoa CNTT – Trường ĐH Khoa học Tự nhiên, ĐHQG TP.HCM) ngay từ buổi họp thành lập đầu tiên.',
   rulesMustDo: [
     'Tham gia đầy đủ, đúng giờ các buổi họp định kỳ hàng tuần, các phiên thu âm lồng tiếng và duyệt bản dựng video AI theo lịch đã chốt.',
-    'Phản hồi xác nhận mọi thông báo công việc của Nhóm trưởng hoặc điều phối viên trong vòng tối đa 24 giờ kể từ khi tin nhắn/email được gửi.',
+    'Phản hồi xác nhận mọi thông báo công việc của Nhóm trưởng Nguyễn Tân Hải Huy hoặc điều phối viên trong vòng tối đa 24 giờ kể từ khi tin nhắn/email được gửi.',
     'Hoàn thành đúng hạn và đảm bảo chất lượng từng hạng mục được phân công (kịch bản, khảo sát, thu âm lồng tiếng, dựng video AI, thiết kế, website, báo cáo).',
     'Chủ động lưu trữ và cập nhật đầy đủ sản phẩm, biên bản, minh chứng đúng thư mục quy định trên kho dữ liệu trực tuyến chung của nhóm.',
   ],
@@ -35,7 +35,7 @@ export const charterData = {
   communicationPlan: {
     weeklyFrequency:
       'Định kỳ mỗi tuần 01 buổi chính thức (tăng cường họp ngắn 15–20 phút trước các đợt thu âm lồng tiếng, chốt bản dựng video AI và báo cáo tiến độ).',
-    scheduleAndVenue: 'Họp trực tiếp tại khu tự học khuôn viên trường hoặc họp trực tuyến qua Google Meet tối cuối tuần.',
+    scheduleAndVenue: 'Họp trực tiếp tại khuôn viên Trường ĐH Khoa học Tự nhiên (HCMUS) hoặc họp trực tuyến qua Google Meet tối cuối tuần.',
     primaryChannels: [
       {
         channel: 'Nhóm chat điều hành nhanh (Zalo / Messenger)',
@@ -43,7 +43,7 @@ export const charterData = {
         sla: 'Phản hồi xác nhận trong vòng 24 giờ (tin khẩn trong đợt tổng hợp âm thanh & xuất bản video phản hồi trong 2 giờ).',
       },
       {
-        channel: 'Email trường & Lịch nhóm (Google Calendar)',
+        channel: 'Email trường (@clc.fitus.edu.vn) & Google Calendar',
         usage: 'Gửi biên bản họp chính thức, chốt mốc deadline lớn và gửi tài liệu tổng hợp.',
         sla: 'Thành viên nhấn phản hồi xác nhận đã đọc thông báo.',
       },
@@ -54,7 +54,7 @@ export const charterData = {
       },
       {
         channel: 'Kho lưu trữ tập trung (Google Drive)',
-        usage: 'Lưu trữ toàn bộ biểu mẫu, kịch bản V5, dữ liệu khảo sát, file thu âm lồng tiếng, phân cảnh video AI, file thiết kế, mã nguồn web và minh chứng.',
+        usage: 'Lưu trữ toàn bộ biểu mẫu, kịch bản V5, dữ liệu khảo sát (N = 33), file thu âm lồng tiếng, phân cảnh video AI, file thiết kế, mã nguồn web và minh chứng.',
         sla: 'Cập nhật file ngay sau khi hoàn tất đầu việc trong tuần.',
       },
     ],
@@ -101,11 +101,11 @@ export const driveFolderStructure = [
   {
     folder: '01_QuanTri_BienBan',
     description: 'Hợp đồng thành lập nhóm (BM1), Biên bản họp tuần (BM2), Bảng kế hoạch (BM3), Báo cáo tiến độ & Minh chứng (BM4).',
-    access: 'Toàn bộ 8 thành viên xem; Nhóm trưởng & Thư ký quản trị chuẩn hóa.',
+    access: 'Toàn bộ 8 thành viên xem; Nhóm trưởng (Nguyễn Tân Hải Huy) & Thư ký (Nguyễn Ngọc Đan Thy) quản trị chuẩn hóa.',
   },
   {
     folder: '02_NghienCuu_KhaoSat_VoxPop',
-    description: 'Tài liệu lý thuyết 3 tầng Ignorance, biểu mẫu câu hỏi Google Forms, bảng số liệu thống kê và ghi chú khảo sát ý kiến sinh viên.',
+    description: 'Tài liệu lý thuyết 3 tầng Ignorance, kết quả khảo sát thực tế N = 33 sinh viên (8 câu hỏi), báo cáo phân tích và ghi chú Vox-pop.',
     access: 'Toàn bộ thành viên truy cập & đóng góp dữ liệu.',
   },
   {
@@ -120,13 +120,13 @@ export const driveFolderStructure = [
   },
   {
     folder: '05_NhanDien_Logo_Poster_TheDeo',
-    description: 'File thiết kế gốc (AI/PSD/Canva) và bản xuất chất lượng cao của Logo nhóm, Poster đồ án và Thẻ đeo thành viên.',
+    description: 'File thiết kế gốc và bản xuất chất lượng cao của Logo nhóm, Biểu trưng đội hình 8 thành viên, Poster đồ án và Thẻ đeo thành viên.',
     access: 'Tổ thiết kế cập nhật; Tổ Website & Báo cáo lấy file xuất chuẩn.',
   },
   {
     folder: '06_Website_CuonBaoCaoCuoiKy',
-    description: 'Mã nguồn Website báo cáo đồ án, bộ ảnh nhóm/thành viên đã chọn lọc và bản thảo Cuốn báo cáo tổng kết cuối kỳ.',
-    access: 'Phụ trách Website & Ban biên tập báo cáo tổng hợp.',
+    description: 'Mã nguồn Website báo cáo đồ án (triển khai trên Vercel), bộ ảnh nhóm/thành viên và bản thảo Cuốn báo cáo tổng kết cuối kỳ.',
+    access: 'Phụ trách Website (Nguyễn Minh Hoàng) & Ban biên tập báo cáo tổng hợp.',
   },
 ];
 
@@ -134,90 +134,110 @@ export const projectRoadmap = [
   {
     phase: 'Giai đoạn 01',
     title: 'Thành lập nhóm & Chốt đề tài nghiên cứu',
-    owner: 'Cả nhóm (DDHuy điều phối, NNDThy thư ký)',
+    owner: 'Cả nhóm (Nhóm trưởng Nguyễn Tân Hải Huy điều phối, Nguyễn Ngọc Đan Thy thư ký)',
     deliverables: 'Ký Hợp đồng thành lập nhóm (Biểu mẫu 1), chọn Đề tài số 3 về Ignorance, thống nhất kế hoạch giao tiếp & kho Drive.',
-    verification: 'Biên bản họp tuần 1 & link thư mục lưu trữ chung.',
+    verification: 'Biên bản họp tuần 1 & danh sách 8 thành viên chuẩn MSSV.',
     status: 'Đã hoàn thành',
   },
   {
     phase: 'Giai đoạn 02',
-    title: 'Nghiên cứu học thuật & Phát triển Kịch bản V5',
-    owner: 'DDHuy, NTHHuy, GOAT, LNTHuy, NNDThy',
-    deliverables: 'Hệ thống hóa 3 tầng Ignorance, xây dựng 6 vật chứng thực tiễn và hoàn thiện Kịch bản V5 "Bảo Tàng Của Những Lựa Chọn Mù Quáng".',
-    verification: 'Báo cáo ý tưởng, sơ đồ tư duy & văn bản Kịch bản V5 hoàn chỉnh.',
+    title: 'Nghiên cứu học thuật, Khảo sát thực tế (N = 33) & Chốt Kịch bản V5',
+    owner: 'Nguyễn Tân Hải Huy, Đặng Đức Huy, Nguyễn Minh Hoàng, Lương Ngọc Thành Huy, Nguyễn Ngọc Đan Thy',
+    deliverables: 'Hoàn tất khảo sát 33 sinh viên (8 câu hỏi, 100% phiếu hợp lệ), phân tích 5 phát hiện cốt lõi và chuyển hóa trực tiếp vào Kịch bản V5 "Trạm Kiểm Soát Nhận Thức".',
+    verification: 'Báo cáo tổng kết khảo sát (N = 33), sơ đồ tư duy & văn bản Kịch bản V5 hoàn chỉnh.',
     status: 'Đã hoàn thành',
   },
   {
     phase: 'Giai đoạn 03',
-    title: 'Khảo sát sinh viên, Thu âm lồng tiếng & Dựng 6 tình huống bằng Video AI',
-    owner: 'PKHung, HPThe, PMHung, GOAT cùng toàn bộ 8 thành viên lồng tiếng',
-    deliverables: 'Tổ chức khảo sát sinh viên, thu thập ý kiến Vox-pop, thu âm đầy đủ lời thoại nhân vật và tạo dựng các phân cảnh học tập – đời sống – tua ngược bằng công cụ AI.',
-    verification: 'File thu âm lồng tiếng, bộ phân cảnh video AI, ảnh hậu trường thu âm & dữ liệu khảo sát.',
-    status: 'Đang triển khai trọng tâm',
+    title: 'Thiết kế Logo, Poster, Biểu trưng & Xây dựng Website Báo cáo',
+    owner: 'Nguyễn Minh Hoàng (Website), Huỳnh Phương Thế & Tổ thiết kế (Logo, Poster, Biểu trưng 8 thành viên)',
+    deliverables: 'Hoàn thiện bộ Logo chính thức (bản sáng/tối), Poster "IGNORANCE — CAN I OVERCOME IT?", biểu trưng chibi 8 thành viên và triển khai Website online tích hợp Chế độ Trình chiếu.',
+    verification: 'Link Website Vercel hoạt động trực tuyến cùng trọn bộ ấn phẩm đồ họa đã tích hợp.',
+    status: 'Đã hoàn thành',
   },
   {
     phase: 'Giai đoạn 04',
-    title: 'Hòa âm lồng tiếng, Đồ họa Motion Graphic, Thiết kế Ấn phẩm & Dựng Website',
-    owner: 'PMHung (Web/Dựng AI & Âm thanh), NTHHuy (Đồ họa), HPThe & Tổ thiết kế (Logo, Poster, Thẻ đeo)',
-    deliverables: 'Hoàn thiện Video AI 8–9 phút khớp lời thoại 8 thành viên, bộ Logo + Thẻ đeo + Poster chính thức và Website tích hợp Chế độ Trình chiếu.',
-    verification: 'Link Website hoạt động trực tuyến, bản xuất Video & ấn phẩm đồ họa.',
-    status: 'Đang hoàn thiện đồng bộ',
+    title: 'Chốt thu âm lồng tiếng 8 thành viên, Xuất bản Video AI & Chụp bộ ảnh nhóm',
+    owner: 'Phương Mạnh Hùng, Phạm Khánh Hưng cùng toàn bộ 8 thành viên thu âm lồng tiếng',
+    deliverables: 'Chốt lịch thu âm lồng tiếng đồng bộ cho 6 vật chứng + Vox-pop + kết thúc, xuất bản Video AI 8–9 phút HD và bổ sung bộ ảnh tập thể, chân dung, hậu trường.',
+    verification: 'Video AI 8–9 phút hoàn chỉnh & thư viện ảnh chụp thật của nhóm.',
+    status: 'Đang hoàn thiện trọng tâm',
   },
   {
     phase: 'Giai đoạn 05',
     title: 'Hoàn chỉnh Cuốn báo cáo cuối kỳ & Thuyết trình tổng kết',
     owner: 'Toàn bộ 8 thành viên',
-    deliverables: 'Đóng quyển Cuốn báo cáo cuối kỳ đầy đủ phụ lục 4 biểu mẫu, đánh giá chéo thành viên và báo cáo trực tiếp trên lớp.',
-    verification: 'Cuốn báo cáo hoàn chỉnh, Slide/Website trình chiếu & bảng điểm đánh giá chéo.',
+    deliverables: 'Đóng quyển Cuốn báo cáo cuối kỳ đầy đủ phụ lục 4 biểu mẫu, rà soát đồng nhất số liệu N = 33 giữa Word – Video – Website và báo cáo trực tiếp trên lớp.',
+    verification: 'Cuốn báo cáo hoàn chỉnh, Website trình chiếu & bảng điểm đánh giá chéo.',
     status: 'Chuẩn bị tổng duyệt',
   },
 ];
 
 export const brandIdentitySpecs = {
   logoConcept: {
-    statusNote: 'Khung trưng bày đã sẵn sàng — tự động hiển thị file thiết kế chính thức ngay khi tổ thiết kế bổ sung vào public/assets/logo/.',
+    statusNote: 'Logo chính thức của nhóm đã được tích hợp nguyên bản (bản gốc nền tối kèm bản thích ứng màu cho nền sáng, giữ nguyên 100% đường nét thiết kế).',
     symbolism: [
       {
-        element: 'Biểu tượng cốt lõi (Ống kính kiểm chứng & Ngọn hải đăng tri thức)',
+        element: 'Số 8 cách điệu dạng dải vô cực (Infinity Loop)',
         meaning:
-          'Kết hợp hình ảnh thấu kính quan sát khoa học với vạch quét của Trạm Kiểm Soát Nhận Thức — đại diện cho việc nhìn xuyên qua lớp sương mù của cảm tính để chạm tới bản chất sự thật.',
+          'Tượng trưng cho sự gắn kết bền chặt của đúng 8 thành viên nhóm Yêu Khoa Học Chọn Tự Nhiên cùng vòng lặp học hỏi – phản biện – nâng cấp nhận thức không ngừng nghỉ.',
       },
       {
-        element: 'Tinh thần tên nhóm "Yêu Khoa Học Chọn Tự Nhiên"',
+        element: 'Thẻ mã nguồn </>, Laptop & Đường mạch vi xử lý',
         meaning:
-          'Đề cao phương pháp tư duy thực chứng tự nhiên: nghi vấn lành mạnh, đối chiếu nguồn gốc và tôn trọng quy luật khách quan trong cả học tập lẫn đời sống.',
+          'Khắc họa bản sắc sinh viên Khoa Công nghệ Thông tin — Trường ĐH Khoa học Tự nhiên (HCMUS), kết hợp tư duy logic lập trình và công cụ AI minh bạch vào nghiên cứu thực tiễn.',
       },
       {
-        element: 'Bảng màu nhận diện',
+        element: 'Hai phiên bản màu thích ứng bối cảnh sáng – tối',
         meaning:
-          'Xanh Hải Quân Khoa Học (#124E5B) biểu trưng cho lý trí và sự chuẩn xác; Đỏ Niêm Phong (#B83324) cảnh báo những lựa chọn mù quáng; Xanh Lục Kiểm Chứng (#16694A) đại diện cho quyết định đúng đắn sau khi nâng cấp nhận thức.',
+          'Giữ trọn 100% hình khối và kiểu chữ gốc của Logo; bản nền tối dùng sắc xanh điện tử phát sáng đặc trưng của nhóm, bản nền sáng chuyển sắc xanh hải quân – coban đậm giúp sắc nét tuyệt đối trên giấy báo cáo và máy chiếu giảng đường.',
       },
     ],
   },
   badgeSpec: {
-    dimensions: 'Chuẩn thẻ dọc sự kiện / sản xuất dự án 54 × 86 mm (hoặc 70 × 100 mm kèm dây đeo)',
+    dimensions: 'Thẻ dọc sự kiện / sản xuất dự án 54 × 86 mm (hoặc 70 × 100 mm kèm dây đeo)',
     frontElements: [
-      'Logo & Tên nhóm YÊU KHOA HỌC CHỌN TỰ NHIÊN',
+      'Logo chính thức & Tên nhóm YÊU KHOA HỌC CHỌN TỰ NHIÊN',
       'Định danh dự án: TRẠM KIỂM SOÁT NHẬN THỨC — CREW PASS',
-      'Ảnh chân dung thành viên, Họ và tên, MSSV',
+      'Ảnh chân dung thành viên, Họ và tên đầy đủ, MSSV chuẩn HCMUS',
       'Vai trò kép: Chức danh quản trị nhóm & Vai lồng tiếng / Dựng video AI',
       'Mã QR dẫn trực tiếp tới trang hồ sơ cá nhân của thành viên trên Website',
     ],
     backElements: [
       'Thông điệp cốt lõi của dự án & Slogan nhóm',
       '3 Quy tắc vàng khi họp nhóm, thu âm lồng tiếng & dựng video AI',
-      'Thông tin liên hệ điều phối của nhóm khi thực hiện khảo sát ý kiến sinh viên (Vox-pop) tại trường',
+      'Định danh đơn vị: Khoa CNTT — Trường ĐH Khoa học Tự nhiên (ĐHQG TP.HCM)',
     ],
   },
 };
 
 export const galleryPhotos: GalleryPhoto[] = [
   {
+    id: 'gal-team-chibi',
+    category: 'team',
+    categoryLabel: 'Biểu trưng đội hình',
+    title: 'Biểu trưng minh họa 8 thành viên & Trợ lý AI — Yêu Khoa Học Chọn Tự Nhiên',
+    dateLabel: 'Ấn phẩm minh họa chính thức của nhóm',
+    contextNote: 'Hình minh họa chibi đầy đủ 8 thành viên (7 nam, 1 nữ) cùng robot trợ lý AI và thông điệp Prompt Engineering.',
+    imagePath: './assets/gallery/minh-hoa-doi-hinh-chibi.jpg',
+    aspectRatio: '16/10',
+  },
+  {
+    id: 'gal-team-hcmus',
+    category: 'team',
+    categoryLabel: 'Dấu ấn HCMUS',
+    title: 'Trường Đại học Khoa học Tự nhiên — ĐHQG TP.HCM (HCMUS)',
+    dateLabel: 'Nguồn cảm hứng đặt tên nhóm Yêu Khoa Học Chọn Tự Nhiên',
+    contextNote: 'Hình minh họa mái trường Đại học Khoa học Tự nhiên — nơi 8 thành viên cùng học tập và thực hiện đồ án.',
+    imagePath: './assets/gallery/hcmus-truong-khtn.jpg',
+    aspectRatio: '16/10',
+  },
+  {
     id: 'gal-team-01',
     category: 'team',
     categoryLabel: 'Ảnh tập thể',
-    title: 'Đội hình 8 thành viên nhóm Yêu Khoa Học Chọn Tự Nhiên',
-    dateLabel: 'Cập nhật ảnh chụp tập thể chính thức',
+    title: 'Ảnh chụp tập thể 8 thành viên nhóm Yêu Khoa Học Chọn Tự Nhiên',
+    dateLabel: 'Đang chờ bổ sung ảnh chụp thực tế của nhóm',
     contextNote: 'Đặt file ảnh tại public/assets/gallery/anh-tap-the-chinh.jpg để hiển thị tự động.',
     imagePath: './assets/gallery/anh-tap-the-chinh.jpg',
     aspectRatio: '16/10',
@@ -227,7 +247,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     category: 'bts',
     categoryLabel: 'Họp nhóm & Kịch bản',
     title: 'Buổi họp thảo luận đề tài số 3 & chốt Kịch bản V5',
-    dateLabel: 'Minh chứng hoạt động nhóm',
+    dateLabel: 'Chờ bổ sung ảnh hậu trường họp nhóm',
     contextNote: 'Đặt file ảnh tại public/assets/gallery/bts-hop-kich-ban.jpg.',
     imagePath: './assets/gallery/bts-hop-kich-ban.jpg',
     aspectRatio: '4/3',
@@ -237,7 +257,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     category: 'bts',
     categoryLabel: 'Hậu trường thu âm',
     title: 'Thu âm lồng tiếng & dựng phân cảnh AI cụm Hồ sơ Học tập (VC-01, 02, 03)',
-    dateLabel: 'Minh chứng thu âm & dựng video AI',
+    dateLabel: 'Chờ bổ sung ảnh hậu trường thu âm',
     contextNote: 'Đặt file ảnh tại public/assets/gallery/bts-thu-am-hoc-tap.jpg.',
     imagePath: './assets/gallery/bts-thu-am-hoc-tap.jpg',
     aspectRatio: '4/3',
@@ -245,9 +265,9 @@ export const galleryPhotos: GalleryPhoto[] = [
   {
     id: 'gal-bts-03',
     category: 'bts',
-    categoryLabel: 'Khảo sát & Vox-pop',
-    title: 'Thu thập khảo sát & ý kiến nhanh (Vox-pop) sinh viên tại khuôn viên trường (Part 2)',
-    dateLabel: 'Minh chứng khảo sát thực tế',
+    categoryLabel: 'Khảo sát N = 33',
+    title: 'Tổng hợp khảo sát thực tế 33 sinh viên & ý kiến nhanh (Vox-pop)',
+    dateLabel: 'Chờ bổ sung ảnh hậu trường khảo sát',
     contextNote: 'Đặt file ảnh tại public/assets/gallery/bts-vox-pop.jpg.',
     imagePath: './assets/gallery/bts-vox-pop.jpg',
     aspectRatio: '4/3',
@@ -256,20 +276,10 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: 'gal-bts-04',
     category: 'bts',
     categoryLabel: 'Hậu trường dựng AI',
-    title: 'Thu âm lồng tiếng cụm Hồ sơ Đời sống & dựng phân cảnh AI Tua Ngược Quyết Định',
-    dateLabel: 'Minh chứng thu âm & dựng video AI',
+    title: 'Thu âm lồng tiếng cụm Hồ sơ Đời sống & dựng phân cảnh AI Tua Ngược',
+    dateLabel: 'Chờ bổ sung ảnh hậu trường dựng AI',
     contextNote: 'Đặt file ảnh tại public/assets/gallery/bts-dung-video-ai.jpg.',
     imagePath: './assets/gallery/bts-dung-video-ai.jpg',
-    aspectRatio: '4/3',
-  },
-  {
-    id: 'gal-bts-05',
-    category: 'bts',
-    categoryLabel: 'Hậu kỳ & Đồ họa',
-    title: 'Ghép video AI, đồng bộ lời thoại lồng tiếng, Motion Graphic 3 tầng Ignorance & hoàn thiện Website',
-    dateLabel: 'Minh chứng hậu kỳ & kỹ thuật',
-    contextNote: 'Đặt file ảnh tại public/assets/gallery/bts-hau-ky.jpg.',
-    imagePath: './assets/gallery/bts-hau-ky.jpg',
     aspectRatio: '4/3',
   },
 ];

@@ -31,11 +31,19 @@ interface BrandSwatch {
 
 const BRAND_SWATCHES: BrandSwatch[] = [
   {
+    hex: '#0E5CAD',
+    name: 'Xanh Khoa Học HCMUS (Logo)',
+    roleTitle: 'Màu nhận diện biểu tượng số 8 vô cực & bản sắc CNTT',
+    roleDetail:
+      'Sắc xanh biểu trưng trên Logo chính thức của nhóm Yêu Khoa Học Chọn Tự Nhiên — thích ứng sắc xanh sáng phát quang trên nền tối và xanh coban đậm sắc nét trên nền sáng.',
+    contrastNote: 'Tương phản 6,4:1 (AA+) trên nền giấy hồ sơ #F7F5F0',
+  },
+  {
     hex: '#124E5B',
     name: 'Xanh Hải Quân Thực Chứng',
-    roleTitle: 'Màu nhận diện & hành động chính',
+    roleTitle: 'Màu điều hướng & hành động chính trên giao diện',
     roleDetail:
-      'Dành cho nút hành động trọng tâm, thanh điều hướng đang chọn, vòng tiêu điểm bàn phím và ống kính biểu trưng của Logo.',
+      'Dành cho nút hành động trọng tâm, thanh điều hướng đang chọn, vòng tiêu điểm bàn phím và nền thẻ đeo.',
     contrastNote: 'Tương phản 8,6:1 (AAA) trên nền giấy hồ sơ #F7F5F0',
   },
   {
@@ -439,16 +447,32 @@ export const IdentityGalleryPage: React.FC = () => {
                               <div className="pc-pass-slot pc-pass-slot--front" />
                               <div
                                 style={{
-                                  fontFamily: 'var(--font-display)',
-                                  fontWeight: 800,
-                                  fontSize: '0.88rem',
-                                  letterSpacing: '0.02em',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  gap: '8px',
                                 }}
                               >
-                                {projectMeta.teamName}
-                              </div>
-                              <div className="mono" style={{ fontSize: '0.7rem', opacity: 0.9, marginTop: '2px' }}>
-                                TRẠM KIỂM SOÁT NHẬN THỨC · CREW PASS
+                                <img
+                                  src={projectMeta.brandAssets.logoDark}
+                                  alt=""
+                                  style={{ width: '28px', height: '34px', objectFit: 'contain', flexShrink: 0 }}
+                                />
+                                <div style={{ textAlign: 'left' }}>
+                                  <div
+                                    style={{
+                                      fontFamily: 'var(--font-display)',
+                                      fontWeight: 800,
+                                      fontSize: '0.82rem',
+                                      letterSpacing: '0.02em',
+                                    }}
+                                  >
+                                    {projectMeta.teamName}
+                                  </div>
+                                  <div className="mono" style={{ fontSize: '0.66rem', opacity: 0.9, marginTop: '1px' }}>
+                                    TRẠM KIỂM SOÁT NHẬN THỨC · CREW PASS
+                                  </div>
+                                </div>
                               </div>
                             </div>
 
@@ -468,18 +492,29 @@ export const IdentityGalleryPage: React.FC = () => {
                                   style={{
                                     fontFamily: 'var(--font-display)',
                                     fontWeight: 800,
-                                    fontSize: '1.18rem',
+                                    fontSize: '1.06rem',
                                     color: 'var(--text-primary)',
                                   }}
                                 >
-                                  {badgeMember.codeName}
+                                  {badgeMember.fullName}
+                                </div>
+                                <div
+                                  className="mono"
+                                  style={{
+                                    fontSize: '0.76rem',
+                                    color: 'var(--accent-primary)',
+                                    fontWeight: 700,
+                                    marginTop: '2px',
+                                  }}
+                                >
+                                  {badgeMember.codeName} · MSSV {badgeMember.studentId}
                                 </div>
                                 <div
                                   style={{
-                                    fontSize: '0.83rem',
+                                    fontSize: '0.8rem',
                                     color: 'var(--text-secondary)',
                                     marginTop: '3px',
-                                    lineHeight: 1.35,
+                                    lineHeight: 1.32,
                                   }}
                                 >
                                   {badgeMember.teamRole}
