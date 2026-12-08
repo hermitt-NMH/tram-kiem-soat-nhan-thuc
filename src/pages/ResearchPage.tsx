@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  AlertTriangle,
   ArrowRight,
   Brain,
   CheckCircle2,
@@ -29,10 +28,10 @@ interface ResearchPageProps {
 type CompareLens = 'history' | 'attitude' | 'solution';
 
 const SURVEY_EVIDENCE_CODE: Record<string, string> = {
-  'sv-ask-in-class': 'VC-01',
   'sv-ai-unverified': 'VC-03',
+  'sv-face-barrier': 'VC-01',
   'sv-share-news': 'VC-04',
-  'sv-contract-check': 'VC-05',
+  'sv-ask-in-class': 'VC-01',
 };
 
 const VOX_SHORT_LABELS: Record<string, string> = {
@@ -55,7 +54,14 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
   const [focusedLayerId, setFocusedLayerId] = useState<string>('vincible');
   const [activeDiagramNode, setActiveDiagramNode] = useState<string>('vincible');
   const [activeSurveyId, setActiveSurveyId] = useState<string>(surveyDataset.indicators[0].id);
+  const [activeQuestionId, setActiveQuestionId] = useState<string>(
+    surveyDataset.fullSurveyQuestions[0].id
+  );
   const [voxIndex, setVoxIndex] = useState<number>(0);
+
+  const activeQuestion =
+    surveyDataset.fullSurveyQuestions.find((q) => q.id === activeQuestionId) ??
+    surveyDataset.fullSurveyQuestions[0];
 
   const internalCauses = rootCauses.filter((c) => c.group === 'internal');
   const externalCauses = rootCauses.filter((c) => c.group === 'external');
@@ -472,17 +478,29 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {surveyDataset.isPendingOfficialNumbers && (
-            <div className="notice-banner" role="status">
-              <AlertTriangle size={20} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
-              <div>
-                <strong>Khung biểu đồ sẵn sàng cập nhật số liệu chính thức:</strong> Các thanh tỉ lệ
-                dưới đây đang hiển thị dữ liệu khung minh họa cấu trúc trình chiếu. Ngay khi nhóm
-                khóa biểu mẫu Google Forms, chỉ cần điền con số thống kê thật vào tệp{' '}
-                <code>src/data/researchData.ts</code> để biểu đồ tự động cập nhật.
-              </div>
+          <div
+            className="lit-panel"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              marginBottom: '24px',
+              backgroundColor: 'var(--state-rewind-bg)',
+              borderColor: 'var(--state-rewind-border)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <CheckCircle2 size={20} color="var(--state-rewind-ink)" aria-hidden="true" />
+              <strong style={{ color: 'var(--state-rewind-ink)', fontFamily: 'var(--font-display)' }}>
+                Dữ liệu khảo sát thực tế đã hoàn tất: {surveyDataset.sampleSizeLabel}
+              </strong>
             </div>
-          )}
+            <span className="mono" style={{ fontSize: '0.82rem', color: 'var(--state-rewind-ink)' }}>
+              100% tin Ignorance thay đổi được · 94.0% xác nhận lạm dụng AI · 69.7% sợ mất mặt
+            </span>
+          </div>
 
           <div className="card-grid-2">
             {/* Left Card: Interactive Animated Survey Indicators + Film Situation Breakdown */}
@@ -685,6 +703,134 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Interactive Full 8-Question Survey Explorer (N = 33) */}
+          <div className="surface-card" style={{ marginTop: '28px' }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                gap: '12px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <div>
+                <h3 style={{ marginBottom: '4px' }}>
+                  Tra cứu chi tiết toàn bộ 8 câu hỏi khảo sát thực tế (N = 33 sinh viên)
+                </h3>
+                <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', margin: 0 }}>
+                  Chọn từng câu hỏi để xem phân bố phiếu bầu chính xác và nhận định thực nghiệm của nhóm.
+                </p>
+              </div>
+              <span className="evidence-code">{activeQuestion.validNote}</span>
+            </div>
+
+            <div className="filter-bar" role="tablist" aria-label="Chọn câu hỏi khảo sát từ Câu 1 đến Câu 8">
+              {surveyDataset.fullSurveyQuestions.map((q) => {
+                const isSelected = q.id === activeQuestion.id;
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`tab-btn ${isSelected ? 'tab-btn--active' : ''}`}
+                    style={{ minHeight: '40px', padding: '6px 12px', fontSize: '0.84rem' }}
+                    onClick={() => setActiveQuestionId(q.id)}
+                  >
+                    <span className="mono">{q.numberLabel}</span>
+                    <span>· {q.shortTitle}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div key={activeQuestion.id} className="lit-panel" style={{ display: 'grid', gap: '14px' }}>
+              <p style={{ fontWeight: 700, fontSize: '1.02rem', color: 'var(--text-primary)', margin: 0 }}>
+                {activeQuestion.numberLabel}: {activeQuestion.questionText}
+              </p>
+
+              <div className="survey-bar-list" style={{ gap: '12px' }}>
+                {activeQuestion.options.map((opt, idx) => (
+                  <div key={idx} className="survey-bar-item">
+                    <div className="survey-bar-head">
+                      <span style={{ fontSize: '0.94rem', fontWeight: opt.highlight ? 700 : 500 }}>
+                        {opt.label}
+                      </span>
+                      <span
+                        className="mono"
+                        style={{
+                          fontWeight: 700,
+                          fontSize: '0.95rem',
+                          color: opt.highlight ? 'var(--state-blind-ink)' : 'var(--accent-primary)',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {opt.count}/33 ({opt.percentage.toFixed(1)}%)
+                      </span>
+                    </div>
+                    <div className="survey-bar-track">
+                      <div
+                        className="survey-bar-fill"
+                        style={{
+                          width: `${opt.percentage}%`,
+                          backgroundColor: opt.highlight ? 'var(--state-blind-ink)' : 'var(--accent-primary)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <p
+                style={{
+                  margin: 0,
+                  paddingTop: '10px',
+                  borderTop: '1px solid var(--border-subtle)',
+                  fontSize: '0.92rem',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <strong>Phát hiện trọng tâm:</strong> {activeQuestion.keyTakeaway}
+              </p>
+            </div>
+          </div>
+
+          {/* Survey N=33 -> Script V5 Transformation Matrix */}
+          <div className="surface-card" style={{ marginTop: '28px' }}>
+            <div>
+              <h3 style={{ marginBottom: '4px' }}>
+                Chuyển hóa dữ liệu khảo sát (N = 33) vào Kịch bản V5 “Trạm Kiểm Soát Nhận Thức”
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', margin: 0 }}>
+                Mọi tình huống trọng tâm trong bộ phim đều bắt nguồn từ số liệu định lượng thực tế, bổ sung thêm Vật chứng 02 (Invincible Ignorance) và Vật chứng 06 (an toàn đời sống) để hoàn thiện bức tranh lý thuyết.
+              </p>
+            </div>
+
+            <div className="table-scroll">
+              <table className="data-table data-table--stack">
+                <thead>
+                  <tr>
+                    <th style={{ width: '24%' }}>Nhóm câu hỏi (N = 33)</th>
+                    <th style={{ width: '31%' }}>Kết quả nổi bật</th>
+                    <th>Cách hiện thực hóa trong Kịch bản V5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {surveyDataset.scriptMappingMatrix.map((row, idx) => (
+                    <tr key={idx}>
+                      <td data-label="Nhóm khảo sát">
+                        <strong>{row.surveyGroup}</strong>
+                      </td>
+                      <td data-label="Kết quả nổi bật">{row.highlightResult}</td>
+                      <td data-label="Ứng dụng Kịch bản V5">{row.scriptApplication}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

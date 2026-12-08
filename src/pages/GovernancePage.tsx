@@ -164,23 +164,25 @@ export const GovernancePage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {teamMembers.map((m) => (
-                        <tr key={m.id} className={m.isLeader ? 'row-leader' : undefined}>
-                          <td data-label="STT" className="mono">
-                            0{m.order}
-                          </td>
-                          <td data-label="MSSV" className="mono">
-                            {m.studentId}
-                          </td>
-                          <td data-label="Thành viên">
-                            {m.codeName} — {m.fullName}
-                            {m.isLeader ? ' (Điều phối / Nhóm trưởng)' : ''}
-                          </td>
-                          <td data-label="Email">{m.email}</td>
-                          <td data-label="Vai trò">{m.teamRole}</td>
-                          <td data-label="Chữ ký">Đã ký thống nhất</td>
-                        </tr>
-                      ))}
+                      {[...teamMembers]
+                        .sort((a, b) => a.studentId.localeCompare(b.studentId))
+                        .map((m, idx) => (
+                          <tr key={m.id} className={m.isLeader ? 'row-leader' : undefined}>
+                            <td data-label="STT" className="mono">
+                              0{idx + 1}
+                            </td>
+                            <td data-label="MSSV" className="mono">
+                              {m.studentId}
+                            </td>
+                            <td data-label="Thành viên">
+                              {m.fullName} ({m.codeName})
+                              {m.isLeader ? ' — Nhóm trưởng' : ''}
+                            </td>
+                            <td data-label="Email" className="pc-break-cell">{m.email}</td>
+                            <td data-label="Vai trò">{m.teamRole}</td>
+                            <td data-label="Chữ ký">Đã ký thống nhất</td>
+                          </tr>
+                        ))}
                     </tbody>
                   </table>
                 </div>

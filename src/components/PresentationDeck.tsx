@@ -274,24 +274,32 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
 
               <div className="card-grid-4">
                 {teamMembers.map((m) => (
-                  <div key={m.id} className="lit-panel" style={{ backgroundColor: 'var(--bg-card)' }}>
+                  <div
+                    key={m.id}
+                    className="lit-panel"
+                    style={{
+                      backgroundColor: m.isLeader ? '#EDF6F8' : 'var(--bg-card)',
+                      borderColor: m.isLeader ? 'var(--accent-primary)' : undefined,
+                    }}
+                  >
                     <div
                       className="mono"
-                      style={{ fontSize: '0.8rem', color: 'var(--accent-primary)', fontWeight: 600 }}
+                      style={{ fontSize: '0.78rem', color: 'var(--accent-primary)', fontWeight: 700 }}
                     >
-                      0{m.order} · {m.codeName}
+                      {m.studentId} · {m.codeName}
+                      {m.isLeader ? ' ★' : ''}
                     </div>
-                    <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: '4px' }}>
-                      {m.filmRole}
+                    <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: '3px' }}>
+                      {m.fullName}
                     </div>
                     <div
                       style={{
-                        fontSize: '0.84rem',
+                        fontSize: '0.82rem',
                         color: 'var(--text-secondary)',
                         marginTop: '2px',
                       }}
                     >
-                      {m.teamRole}
+                      {m.filmRole}
                     </div>
                   </div>
                 ))}
@@ -339,15 +347,20 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
                 </div>
 
                 <div className="surface-card">
-                  <h3>Tiếng nói thực tế từ sân trường (Vox-pop)</h3>
-                  <div style={{ display: 'grid', gap: '12px' }}>
-                    {surveyDataset.voxPopQuotes.map((q) => (
-                      <div key={q.id} className="lit-panel">
-                        <strong style={{ fontSize: '0.9rem', color: 'var(--accent-primary)' }}>
-                          {q.context}
-                        </strong>
-                        <p style={{ fontSize: '1rem', fontStyle: 'italic', marginTop: '4px' }}>
-                          “{q.studentResponse}”
+                  <h3>5 Phát hiện trọng tâm từ Khảo sát (N = 33)</h3>
+                  <div style={{ display: 'grid', gap: '10px' }}>
+                    {surveyDataset.keyFindings.slice(0, 4).map((f) => (
+                      <div key={f.id} className="lit-panel" style={{ padding: '12px 14px' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                          <span className="mono" style={{ fontWeight: 800, color: 'var(--state-blind-ink)', fontSize: '1.05rem' }}>
+                            {f.metric}
+                          </span>
+                          <strong style={{ fontSize: '0.94rem', color: 'var(--text-primary)' }}>
+                            {f.title}
+                          </strong>
+                        </div>
+                        <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '4px', marginBottom: 0 }}>
+                          {f.detail}
                         </p>
                       </div>
                     ))}
