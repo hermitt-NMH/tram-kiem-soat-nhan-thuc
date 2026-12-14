@@ -243,7 +243,7 @@ export const teamMembers: TeamMember[] = [
     ],
     personalPerspective:
       'Công nghệ cho ta công cụ tìm kiếm sự thật trong tích tắc, nhưng chính ý thức cảnh giác và kỷ luật cá nhân mới quyết định sự an toàn của mỗi người.',
-    avatarPath: './assets/members/pmhung.jpg',
-    avatarPosition: '50% 25%',
+    avatarPath: './assets/members/pmhung.png',
+    avatarPosition: '50% 22%',
   },
 ];
