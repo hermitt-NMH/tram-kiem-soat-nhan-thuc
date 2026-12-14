@@ -242,4 +242,14 @@ export const galleryPhotos: GalleryPhoto[] = [
     imagePath: './assets/poster/poster-chinh-thuc.jpg',
     aspectRatio: '4/5',
   },
+  {
+    id: 'gal-bts-04',
+    category: 'bts',
+    categoryLabel: 'Hậu trường dựng AI',
+    title: 'Thu âm lồng tiếng cụm Hồ sơ Đời sống & dựng phân cảnh AI Tua Ngược',
+    dateLabel: 'Hậu kỳ âm thanh lồng tiếng & dựng phim trên Adobe Premiere Pro',
+    contextNote: 'Xử lý Vocal Enhancer, Enhance Speech và ghép file thu âm lồng tiếng (Vật chứng 05 – Người tìm khóa học, Vật chứng 06 – Nạn nhân) trên Adobe Premiere Pro.',
+    imagePath: './assets/gallery/bts-dung-video-ai.jpg',
+    aspectRatio: '16/10',
+  },
 ];

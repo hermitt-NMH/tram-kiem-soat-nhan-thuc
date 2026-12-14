@@ -37,7 +37,7 @@ export const IdentityGalleryPage: React.FC = () => {
     back: false,
   });
 
-  const [galleryFilter, setGalleryFilter] = useState<'all' | 'team' | 'member'>('all');
+  const [galleryFilter, setGalleryFilter] = useState<'all' | 'team' | 'member' | 'bts'>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lightboxCloseBtnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -73,7 +73,8 @@ export const IdentityGalleryPage: React.FC = () => {
     galleryFilter === 'all' ? true : item.category === galleryFilter
   );
 
-  const teamCount = galleryPhotos.length;
+  const teamCount = galleryPhotos.filter((g) => g.category === 'team').length;
+  const btsCount = galleryPhotos.filter((g) => g.category === 'bts').length;
 
   const activeLightboxItem =
     lightboxIndex !== null && combinedGallery[lightboxIndex]
@@ -104,7 +105,7 @@ export const IdentityGalleryPage: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxIndex, combinedGallery.length]);
 
-  const handleFilterChange = (nextFilter: 'all' | 'team' | 'member') => {
+  const handleFilterChange = (nextFilter: 'all' | 'team' | 'member' | 'bts') => {
     setGalleryFilter(nextFilter);
     setLightboxIndex(null);
   };
@@ -515,6 +516,14 @@ export const IdentityGalleryPage: React.FC = () => {
               onClick={() => handleFilterChange('member')}
             >
               Chân dung 8 thành viên ({memberGalleryItems.length})
+            </button>
+            <button
+              type="button"
+              aria-pressed={galleryFilter === 'bts'}
+              className={`tab-btn ${galleryFilter === 'bts' ? 'tab-btn--active' : ''}`}
+              onClick={() => handleFilterChange('bts')}
+            >
+              Hậu trường dựng AI ({btsCount})
             </button>
           </div>
 
