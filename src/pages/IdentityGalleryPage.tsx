@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Expand,
-  ExternalLink,
   FlipHorizontal2,
   QrCode,
   ShieldCheck,
@@ -91,7 +90,6 @@ export const IdentityGalleryPage: React.FC = () => {
     lightboxIndex !== null && combinedGallery[lightboxIndex]
       ? combinedGallery[lightboxIndex]
       : null;
-  const isActiveLightboxRealAsset = useVerifiedAsset(activeLightboxItem?.imagePath ?? '');
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -671,30 +669,16 @@ export const IdentityGalleryPage: React.FC = () => {
                   {activeLightboxItem.dateLabel}
                 </span>
               </div>
-              <div className="pc-lightbox-actions">
-                {isActiveLightboxRealAsset && (
-                  <a
-                    href={activeLightboxItem.imagePath}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--secondary btn--compact"
-                    aria-label={`Mở ảnh gốc ${activeLightboxItem.title} ở tab mới`}
-                  >
-                    <ExternalLink size={15} aria-hidden="true" />
-                    <span className="pc-lightbox-open-label">Mở ảnh gốc</span>
-                  </a>
-                )}
-                <button
-                  ref={lightboxCloseBtnRef}
-                  type="button"
-                  className="btn btn--secondary btn--compact"
-                  style={{ minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
-                  onClick={() => setLightboxIndex(null)}
-                  aria-label="Đóng cửa sổ xem ảnh"
-                >
-                  <X size={18} aria-hidden="true" />
-                </button>
-              </div>
+              <button
+                ref={lightboxCloseBtnRef}
+                type="button"
+                className="btn btn--secondary btn--compact"
+                style={{ minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Đóng cửa sổ xem ảnh"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
             </div>
 
             <div

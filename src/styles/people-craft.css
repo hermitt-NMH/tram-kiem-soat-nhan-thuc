@@ -938,13 +938,6 @@
   gap: 12px;
 }
 
-.pc-lightbox-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
 .pc-lightbox-stage {
   width: 100%;
   height: min(68svh, 660px);
@@ -985,10 +978,6 @@
   .pc-lightbox-stage {
     height: min(58svh, 460px);
     padding: 6px;
-  }
-
-  .pc-lightbox-open-label {
-    display: none;
   }
 
   .pc-kbd-hint {

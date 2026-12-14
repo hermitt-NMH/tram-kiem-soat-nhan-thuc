@@ -6,7 +6,6 @@ import {
   Clapperboard,
   Clock,
   Expand,
-  ExternalLink,
   EyeOff,
   FileWarning,
   Rewind,
@@ -761,26 +760,15 @@ export const MuseumPage: React.FC = () => {
                   Ấn phẩm truyền thông chính thức của nhóm {projectMeta.teamName}
                 </span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-                <a
-                  href={projectMeta.brandAssets.posterImage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--secondary btn--compact"
-                >
-                  <ExternalLink size={15} aria-hidden="true" />
-                  Mở ảnh gốc
-                </a>
-                <button
-                  type="button"
-                  className="btn btn--secondary btn--compact"
-                  style={{ minWidth: '44px', minHeight: '44px' }}
-                  onClick={() => setPosterLightboxOpen(false)}
-                  aria-label="Đóng cửa sổ xem Poster"
-                >
-                  <X size={18} aria-hidden="true" />
-                </button>
-              </div>
+              <button
+                type="button"
+                className="btn btn--secondary btn--compact"
+                style={{ minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
+                onClick={() => setPosterLightboxOpen(false)}
+                aria-label="Đóng cửa sổ xem Poster"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
             </div>
 
             <div className="mk-poster-lightbox-stage">

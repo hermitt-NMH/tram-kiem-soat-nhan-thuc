@@ -135,6 +135,7 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
         src={src}
         alt={alt}
         decoding="async"
+        draggable={false}
         onError={() => {
           assetAvailabilityCache.set(src, 'missing');
           setRenderFailed(true);
