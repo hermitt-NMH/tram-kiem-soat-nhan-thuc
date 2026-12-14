@@ -400,12 +400,12 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
           <path d="M360 272 H372 V260" />
         </g>
 
-        {/* Top coordinate line */}
+        {/* Top label line */}
         <text
           x="36"
           y="43"
           fill="#556573"
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="Be Vietnam Pro, sans-serif"
           fontSize="10"
           fontWeight="600"
         >
@@ -416,11 +416,11 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
           y="43"
           textAnchor="end"
           fill="#124E5B"
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="Be Vietnam Pro, sans-serif"
           fontSize="10"
           fontWeight="600"
         >
-          YKH-CTN
+          HCMUS
         </text>
 
         {/* Calibrated Portrait Medallion */}

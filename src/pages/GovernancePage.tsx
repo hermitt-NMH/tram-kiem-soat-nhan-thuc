@@ -378,12 +378,6 @@ export const GovernancePage: React.FC = () => {
                   </div>
                 ))}
               </div>
-
-              <div style={{ fontSize: '0.88rem', color: 'var(--text-muted)', paddingTop: '8px' }}>
-                <strong>Gắn link kho lưu trữ thật:</strong> Dán đường dẫn thư mục Google Drive chung vào trường{' '}
-                <code className="pc-inline-code">googleDriveFolder</code> trong tệp{' '}
-                <code className="pc-inline-code">src/data/teamData.ts</code> để kích hoạt nút mở nhanh trên đầu trang.
-              </div>
             </div>
           )}
 

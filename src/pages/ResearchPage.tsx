@@ -611,7 +611,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
                 )}
 
                 <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-                  Ghi chú nguồn: {activeSurvey.note}.
+                  {activeSurvey.note}.
                 </p>
 
                 <div>

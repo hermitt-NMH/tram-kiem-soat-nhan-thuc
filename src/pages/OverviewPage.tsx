@@ -423,7 +423,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <div className="vs-team-photo-footer">
                 <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                   {teamArtMode === 'chibi'
-                    ? 'Biểu trưng minh họa 8 thành viên (7 nam, 1 nữ) & trợ lý AI (ảnh chụp thật sẽ bổ sung sau).'
+                    ? 'Biểu trưng minh họa 8 thành viên (7 nam, 1 nữ) & trợ lý AI.'
                     : `${projectMeta.faculty} — ${projectMeta.institution}.`}
                 </span>
                 <button

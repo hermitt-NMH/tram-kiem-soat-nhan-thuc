@@ -488,13 +488,13 @@ export const MuseumPage: React.FC = () => {
                   <Clapperboard size={28} color="#F4F0E8" aria-hidden="true" />
                 </div>
                 <h3 style={{ color: '#F4F0E8', fontSize: '1.4rem', marginBottom: '8px' }}>
-                  Khung trình chiếu Video AI sản phẩm chính thức (HD 16:9)
+                  Video AI sản phẩm chính thức: {projectMeta.filmTitle}
                 </h3>
                 <p style={{ color: '#D5CFC2', marginInline: 'auto', marginBottom: '16px' }}>
-                  Tác phẩm <strong>“{projectMeta.filmTitle}”</strong> được dựng bằng công cụ tạo video AI kết hợp đồ họa chuyển động (Motion Graphic), với toàn bộ lời thoại do 8 thành viên trực tiếp thu âm và lồng tiếng. Khi xuất bản bản hoàn chỉnh, chỉ cần dán đường dẫn YouTube hoặc tệp MP4 vào trường <code>youtubeVideoUrl</code> trong tệp <code>src/data/teamData.ts</code> để phát trực tiếp tại đây.
+                  Tác phẩm thời lượng 8–9 phút được dựng bằng công cụ tạo video AI kết hợp đồ họa chuyển động (Motion Graphic), với toàn bộ lời thoại do 8 thành viên trực tiếp thu âm và lồng tiếng. Hiện nhóm đang hoàn thiện công đoạn đồng bộ âm thanh lồng tiếng và xuất bản HD.
                 </p>
                 <span className="mk-stage-pill">
-                  Video dựng bằng công cụ AI + Motion Graphic · 8 thành viên trực tiếp thu âm & lồng tiếng
+                  Video dựng bằng AI + Motion Graphic · 8 thành viên thu âm & lồng tiếng
                 </span>
               </div>
             )}

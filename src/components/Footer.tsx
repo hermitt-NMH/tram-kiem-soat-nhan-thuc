@@ -113,8 +113,7 @@ export const Footer: React.FC<FooterProps> = ({
               {projectMeta.courseName} ({projectMeta.academicYear})
             </span>
             <span>
-              {projectMeta.topicCode}: {projectMeta.topicTitleEn} · Biểu tượng giao diện từ bộ Lucide
-              Icons (ISC)
+              {projectMeta.topicCode}: {projectMeta.topicTitleEn} · {projectMeta.institution}
             </span>
           </div>
 
