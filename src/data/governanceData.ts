@@ -7,6 +7,7 @@ export interface GalleryPhoto {
   contextNote: string;
   imagePath: string; // Đường dẫn file ảnh thật trong public/assets/gallery/
   aspectRatio: '16/10' | '4/3' | '4/5';
+  frameBg?: string;
 }
 
 export const charterData = {
@@ -221,6 +222,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     contextNote: 'Hình minh họa chibi đầy đủ 8 thành viên (7 nam, 1 nữ) cùng trợ lý AI và thông điệp Prompt Engineering.',
     imagePath: './assets/gallery/minh-hoa-doi-hinh-chibi.jpg',
     aspectRatio: '16/10',
+    frameBg: '#070B14',
   },
   {
     id: 'gal-team-hcmus',
@@ -231,6 +233,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     contextNote: 'Hình minh họa mái trường Đại học Khoa học Tự nhiên — nơi 8 thành viên cùng học tập và thực hiện đồ án.',
     imagePath: './assets/gallery/hcmus-truong-khtn.jpg',
     aspectRatio: '16/10',
+    frameBg: '#EAF3FC',
   },
   {
     id: 'gal-team-poster',
@@ -241,6 +244,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     contextNote: 'Bức tường IGNORANCE được chinh phục qua 3 bậc thang nhận thức: THE NATURE → THE PRACTICE → THE SOLUTION.',
     imagePath: './assets/poster/poster-chinh-thuc.jpg',
     aspectRatio: '4/5',
+    frameBg: '#121A22',
   },
   {
     id: 'gal-bts-04',
@@ -251,5 +255,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     contextNote: 'Xử lý Vocal Enhancer, Enhance Speech và ghép file thu âm lồng tiếng (Vật chứng 05 – Người tìm khóa học, Vật chứng 06 – Nạn nhân) trên Adobe Premiere Pro.',
     imagePath: './assets/gallery/bts-dung-video-ai.jpg',
     aspectRatio: '16/10',
+    frameBg: '#1A1A1A',
   },
 ];

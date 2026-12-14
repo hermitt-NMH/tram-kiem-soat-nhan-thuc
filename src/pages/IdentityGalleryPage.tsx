@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Expand,
+  ExternalLink,
   FlipHorizontal2,
   QrCode,
   ShieldCheck,
@@ -59,12 +60,15 @@ export const IdentityGalleryPage: React.FC = () => {
     contextNote: `Vai lồng tiếng Kịch bản V5: ${m.filmRole}.`,
     imagePath: m.avatarPath,
     codeTag: m.shortName,
+    avatarPosition: m.avatarPosition,
+    frameBg: undefined as string | undefined,
   }));
 
   const allGalleryItems = [
     ...galleryPhotos.map((g: GalleryPhoto) => ({
       ...g,
-      codeTag: undefined,
+      codeTag: undefined as string | undefined,
+      avatarPosition: undefined as string | undefined,
     })),
     ...memberGalleryItems,
   ];
@@ -73,6 +77,13 @@ export const IdentityGalleryPage: React.FC = () => {
     galleryFilter === 'all' ? true : item.category === galleryFilter
   );
 
+  const artworkEntries = combinedGallery
+    .map((photo, index) => ({ photo, index }))
+    .filter(({ photo }) => photo.category !== 'member');
+  const memberEntries = combinedGallery
+    .map((photo, index) => ({ photo, index }))
+    .filter(({ photo }) => photo.category === 'member');
+
   const teamCount = galleryPhotos.filter((g) => g.category === 'team').length;
   const btsCount = galleryPhotos.filter((g) => g.category === 'bts').length;
 
@@ -80,6 +91,7 @@ export const IdentityGalleryPage: React.FC = () => {
     lightboxIndex !== null && combinedGallery[lightboxIndex]
       ? combinedGallery[lightboxIndex]
       : null;
+  const isActiveLightboxRealAsset = useVerifiedAsset(activeLightboxItem?.imagePath ?? '');
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -308,6 +320,7 @@ export const IdentityGalleryPage: React.FC = () => {
                                   alt={badgeMember.fullName}
                                   variant="member"
                                   codeTag={badgeMember.shortName}
+                                  objectPosition={badgeMember.avatarPosition}
                                 />
                               </div>
 
@@ -527,49 +540,116 @@ export const IdentityGalleryPage: React.FC = () => {
             </button>
           </div>
 
-          <div key={galleryFilter} className="card-grid-3 pc-settle">
-            {combinedGallery.map((photo, idx) => (
-              <article key={photo.id} className="pc-member-card">
-                <div className="pc-member-media">
-                  <div className="pc-member-media-inner">
-                    <SmartAsset
-                      src={photo.imagePath}
-                      alt={photo.title}
-                      variant={photo.category === 'member' ? 'member' : 'gallery'}
-                      label={photo.categoryLabel}
-                      sublabel={photo.dateLabel}
-                      codeTag={photo.codeTag}
-                    />
-                  </div>
-                </div>
-                <div className="pc-member-body">
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '8px',
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    <span className="meta-pill">{photo.categoryLabel}</span>
+          <div key={galleryFilter} className="pc-gallery-stack pc-settle">
+            {artworkEntries.length > 0 && (
+              <div
+                className={
+                  artworkEntries.length === 1 ? 'pc-gallery-solo' : 'card-grid-2'
+                }
+              >
+                {artworkEntries.map(({ photo, index }) => (
+                  <article key={photo.id} className="pc-member-card">
                     <button
                       type="button"
-                      className="btn btn--secondary btn--compact"
+                      className="pc-media-zoom-trigger pc-gallery-artwork-media"
+                      style={{ backgroundColor: photo.frameBg || '#121921' }}
                       aria-label={`Phóng to ${photo.title}`}
-                      onClick={() => setLightboxIndex(idx)}
+                      onClick={() => setLightboxIndex(index)}
                     >
-                      <Expand size={14} aria-hidden="true" />
-                      Xem lớn
+                      <div className="pc-member-media-inner">
+                        <SmartAsset
+                          src={photo.imagePath}
+                          alt={photo.title}
+                          variant={photo.id === 'gal-team-poster' ? 'poster' : 'gallery'}
+                          label={photo.categoryLabel}
+                          sublabel={photo.dateLabel}
+                          fit="contain"
+                        />
+                      </div>
                     </button>
-                  </div>
-                  <h3 style={{ fontSize: '1.05rem', marginBottom: '2px' }}>{photo.title}</h3>
-                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-                    {photo.dateLabel}
-                  </p>
-                </div>
-              </article>
-            ))}
+                    <div className="pc-member-body">
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          gap: '8px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <span className="meta-pill">{photo.categoryLabel}</span>
+                        <button
+                          type="button"
+                          className="btn btn--secondary btn--compact"
+                          aria-label={`Phóng to ${photo.title}`}
+                          onClick={() => setLightboxIndex(index)}
+                        >
+                          <Expand size={14} aria-hidden="true" />
+                          Xem lớn
+                        </button>
+                      </div>
+                      <h3 style={{ fontSize: '1.05rem', marginBottom: '2px' }}>{photo.title}</h3>
+                      <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                        {photo.dateLabel}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {memberEntries.length > 0 && (
+              <div className="card-grid-4">
+                {memberEntries.map(({ photo, index }) => (
+                  <article key={photo.id} className="pc-member-card">
+                    <button
+                      type="button"
+                      className="pc-media-zoom-trigger pc-member-media pc-member-media--portrait"
+                      aria-label={`Phóng to chân dung ${photo.title}`}
+                      onClick={() => setLightboxIndex(index)}
+                    >
+                      <div className="pc-member-media-inner">
+                        <SmartAsset
+                          src={photo.imagePath}
+                          alt={photo.title}
+                          variant="member"
+                          label={photo.categoryLabel}
+                          sublabel={photo.dateLabel}
+                          codeTag={photo.codeTag}
+                          objectPosition={photo.avatarPosition}
+                        />
+                      </div>
+                    </button>
+                    <div className="pc-member-body">
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          gap: '8px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <span className="meta-pill">{photo.categoryLabel}</span>
+                        <button
+                          type="button"
+                          className="btn btn--secondary btn--compact"
+                          aria-label={`Phóng to ${photo.title}`}
+                          onClick={() => setLightboxIndex(index)}
+                        >
+                          <Expand size={14} aria-hidden="true" />
+                          Xem lớn
+                        </button>
+                      </div>
+                      <h3 style={{ fontSize: '1.02rem', marginBottom: '2px' }}>{photo.title}</h3>
+                      <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+                        {photo.dateLabel}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -591,27 +671,52 @@ export const IdentityGalleryPage: React.FC = () => {
                   {activeLightboxItem.dateLabel}
                 </span>
               </div>
-              <button
-                ref={lightboxCloseBtnRef}
-                type="button"
-                className="btn btn--secondary btn--compact"
-                style={{ minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
-                onClick={() => setLightboxIndex(null)}
-                aria-label="Đóng cửa sổ xem ảnh"
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
+              <div className="pc-lightbox-actions">
+                {isActiveLightboxRealAsset && (
+                  <a
+                    href={activeLightboxItem.imagePath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--secondary btn--compact"
+                    aria-label={`Mở ảnh gốc ${activeLightboxItem.title} ở tab mới`}
+                  >
+                    <ExternalLink size={15} aria-hidden="true" />
+                    <span className="pc-lightbox-open-label">Mở ảnh gốc</span>
+                  </a>
+                )}
+                <button
+                  ref={lightboxCloseBtnRef}
+                  type="button"
+                  className="btn btn--secondary btn--compact"
+                  style={{ minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label="Đóng cửa sổ xem ảnh"
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div key={activeLightboxItem.id} className="pc-lightbox-stage pc-media-settle">
+            <div
+              key={activeLightboxItem.id}
+              className="pc-lightbox-stage pc-media-settle"
+              style={{ backgroundColor: activeLightboxItem.frameBg || '#121921' }}
+            >
               <SmartAsset
                 key={activeLightboxItem.id}
                 src={activeLightboxItem.imagePath}
                 alt={activeLightboxItem.title}
-                variant={activeLightboxItem.category === 'member' ? 'member' : 'gallery'}
+                variant={
+                  activeLightboxItem.category === 'member'
+                    ? 'member'
+                    : activeLightboxItem.id === 'gal-team-poster'
+                      ? 'poster'
+                      : 'gallery'
+                }
                 label={activeLightboxItem.title}
                 sublabel={activeLightboxItem.dateLabel}
                 codeTag={activeLightboxItem.codeTag}
+                fit="contain"
               />
             </div>
 

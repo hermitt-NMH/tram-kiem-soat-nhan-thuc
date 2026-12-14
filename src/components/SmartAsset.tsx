@@ -61,6 +61,8 @@ export interface SmartAssetProps {
   sublabel?: string;
   codeTag?: string;
   logoSurface?: 'paper' | 'slate' | 'grid';
+  fit?: 'cover' | 'contain';
+  objectPosition?: string;
   className?: string;
 }
 
@@ -111,6 +113,8 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
   sublabel,
   codeTag,
   logoSurface,
+  fit,
+  objectPosition,
   className = '',
 }) => {
   const isAssetReady = useVerifiedAsset(src);
@@ -122,6 +126,10 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
 
   if (src && isAssetReady && !renderFailed) {
     const isLogo = variant === 'logo-light' || variant === 'logo-dark';
+    const resolvedFit = fit ?? (isLogo || variant === 'poster' ? 'contain' : 'cover');
+    const resolvedPosition =
+      objectPosition ?? (variant === 'member' && resolvedFit === 'cover' ? '50% 25%' : '50% 50%');
+
     return (
       <img
         src={src}
@@ -134,7 +142,8 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
         style={{
           width: '100%',
           height: '100%',
-          objectFit: isLogo ? 'contain' : 'cover',
+          objectFit: resolvedFit,
+          objectPosition: resolvedPosition,
           padding: isLogo ? '14px' : undefined,
           display: 'block',
         }}
@@ -375,18 +384,18 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
     const [roleLine1, roleLine2] = sublabel ? splitSvgLines(sublabel, 34) : [''];
     return (
       <svg
-        viewBox="0 0 400 300"
+        viewBox="0 0 400 400"
         role="img"
         aria-label={alt}
         style={{ width: '100%', height: '100%', display: 'block' }}
       >
-        <rect width="400" height="300" fill="#ECE7DC" />
+        <rect width="400" height="400" fill="#ECE7DC" />
         <rect
           x="16"
           y="16"
           width="368"
-          height="268"
-          rx="8"
+          height="368"
+          rx="10"
           fill="#F5F2EA"
           stroke="#D4CEBF"
           strokeWidth="1.5"
@@ -396,28 +405,28 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
         <g stroke="#124E5B" strokeOpacity="0.45" strokeWidth="1.5" fill="none">
           <path d="M28 40 V28 H40" />
           <path d="M360 28 H372 V40" />
-          <path d="M28 260 V272 H40" />
-          <path d="M360 272 H372 V260" />
+          <path d="M28 360 V372 H40" />
+          <path d="M360 372 H372 V360" />
         </g>
 
         {/* Top label line */}
         <text
           x="36"
-          y="43"
+          y="46"
           fill="#556573"
           fontFamily="Be Vietnam Pro, sans-serif"
-          fontSize="10"
+          fontSize="10.5"
           fontWeight="600"
         >
           HỒ SƠ THÀNH VIÊN
         </text>
         <text
           x="364"
-          y="43"
+          y="46"
           textAnchor="end"
           fill="#124E5B"
           fontFamily="Be Vietnam Pro, sans-serif"
-          fontSize="10"
+          fontSize="10.5"
           fontWeight="600"
         >
           HCMUS
@@ -426,8 +435,8 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
         {/* Calibrated Portrait Medallion */}
         <circle
           cx="200"
-          cy="112"
-          r="52"
+          cy="148"
+          r="60"
           fill="none"
           stroke="#124E5B"
           strokeOpacity="0.22"
@@ -436,26 +445,26 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
         />
         <circle
           cx="200"
-          cy="112"
-          r="43"
+          cy="148"
+          r="50"
           fill="#124E5B"
           fillOpacity="0.1"
           stroke="#124E5B"
           strokeWidth="2.2"
         />
-        <circle cx="200" cy="100" r="16.5" fill="#124E5B" />
-        <path d="M170 142 C176 123, 224 123, 230 142" fill="#124E5B" />
+        <circle cx="200" cy="134" r="19" fill="#124E5B" />
+        <path d="M165 182 C172 160, 228 160, 235 182" fill="#124E5B" />
 
         {/* Name Stamp */}
-        <rect x="104" y="176" width="192" height="32" rx="6" fill="#124E5B" />
+        <rect x="96" y="226" width="208" height="36" rx="7" fill="#124E5B" />
         <text
           x="200"
-          y="197"
+          y="250"
           textAnchor="middle"
           fill="#F7F5F0"
           fontFamily="Be Vietnam Pro, sans-serif"
           fontWeight="700"
-          fontSize="14"
+          fontSize="15"
         >
           {initials}
         </text>
@@ -464,18 +473,18 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
         {roleLine1 && (
           <text
             x="200"
-            y={roleLine2 ? '234' : '242'}
+            y={roleLine2 ? '294' : '304'}
             textAnchor="middle"
             fill="#3B4A56"
             fontFamily="Be Vietnam Pro, sans-serif"
             fontWeight="600"
-            fontSize="12.5"
+            fontSize="13"
           >
             <tspan x="200" dy="0">
               {roleLine1}
             </tspan>
             {roleLine2 && (
-              <tspan x="200" dy="18">
+              <tspan x="200" dy="20">
                 {roleLine2}
               </tspan>
             )}

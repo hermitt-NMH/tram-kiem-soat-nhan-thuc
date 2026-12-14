@@ -396,7 +396,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 className="vs-team-photo-frame"
                 style={{
                   backgroundColor: teamArtMode === 'chibi' ? '#070B14' : '#EAF3FC',
-                  aspectRatio: teamArtMode === 'chibi' ? '1 / 1' : '16 / 10',
+                  aspectRatio: teamArtMode === 'chibi' ? '1 / 1' : '3 / 2',
                 }}
               >
                 <div className="vs-team-photo-zoom">
@@ -414,7 +414,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     style={{
                       width: '100%',
                       height: '100%',
-                      objectFit: teamArtMode === 'chibi' ? 'contain' : 'cover',
+                      objectFit: 'contain',
                       display: 'block',
                     }}
                   />

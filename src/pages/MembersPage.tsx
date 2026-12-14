@@ -190,6 +190,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                   variant="member"
                   codeTag={activeMember.shortName}
                   sublabel={activeMember.filmRole}
+                  objectPosition={activeMember.avatarPosition}
                 />
               </div>
 
@@ -409,7 +410,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
               return (
                 <article key={member.id} className="pc-member-card">
                   <div>
-                    <div className="pc-member-media">
+                    <div className="pc-member-media pc-member-media--portrait">
                       <div className="pc-member-media-inner">
                         <SmartAsset
                           src={member.avatarPath}
@@ -417,6 +418,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                           variant="member"
                           codeTag={member.shortName}
                           sublabel={member.filmRole}
+                          objectPosition={member.avatarPosition}
                         />
                       </div>
                     </div>

@@ -14,6 +14,7 @@ export interface TeamMember {
   responsibilities: string[];
   personalPerspective: string;
   avatarPath: string; // Đường dẫn ảnh trong public/assets/members/
+  avatarPosition?: string; // Căn chỉnh khung ảnh ưu tiên giữ trọn khuôn mặt
 }
 
 export const projectMeta = {
@@ -81,6 +82,7 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Ignorance nguy hiểm nhất không nằm ở chỗ ta chưa được học, mà nằm ở khoảnh khắc ta chọn giữ thể diện vài giây để rồi đánh đổi bằng lỗ hổng tri thức dài hạn.',
     avatarPath: './assets/members/ddhuy.jpg',
+    avatarPosition: '50% 22%',
   },
   {
     id: 'nthhuy',
@@ -104,6 +106,7 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Khi hiểu rõ ranh giới giữa cái chưa thể biết và cái cố tình lờ đi, mỗi người sẽ tự hình thành bộ lọc phản biện vững vàng trước cám dỗ và tin giả.',
     avatarPath: './assets/members/nthhuy.jpg',
+    avatarPosition: '48% 50%',
   },
   {
     id: 'goat',
@@ -126,6 +129,7 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Thuật toán mạng xã hội luôn chiều chuộng những gì ta muốn nghe; chỉ có thói quen chủ động đặt câu hỏi ngược lại mới kéo ta ra khỏi buồng vang thông tin.',
     avatarPath: './assets/members/goat.jpg',
+    avatarPosition: '55% 24%',
   },
   {
     id: 'lnthuy',
@@ -148,6 +152,7 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Thu âm lời thoại cho nhân vật Minh giúp mình nhìn thấy chính hình ảnh quen thuộc của sinh viên tụi mình: đôi khi chỉ cần dám giơ tay hỏi ngay trên lớp là đã tháo gỡ được cả chuỗi áp lực về sau.',
     avatarPath: './assets/members/lnthuy.jpg',
+    avatarPosition: '56% 24%',
   },
   {
     id: 'nndthy',
@@ -170,6 +175,7 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Một người bạn học tốt không phải người gật đầu cho qua mọi sự đại khái, mà là người dám nhắc bạn kiểm tra lại nguồn trích dẫn trước khi nhấn nút nộp bài.',
     avatarPath: './assets/members/nndthy.jpg',
+    avatarPosition: '55% 18%',
   },
   {
     id: 'pkhung',
@@ -192,6 +198,7 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Những chiếc bẫy hợp đồng mù mờ luôn đánh vào tâm lý nôn nóng muốn đi đường tắt; chậm lại một nhịp để đọc kỹ điều khoản chính là kỹ năng tự vệ thiết thực nhất.',
     avatarPath: './assets/members/pkhung.jpg',
+    avatarPosition: '50% 24%',
   },
   {
     id: 'hpthe',
@@ -214,6 +221,7 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Trên mạng xã hội, thiện chí muốn cảnh báo bạn bè nếu thiếu bước kiểm chứng nguồn tin chính thống cũng có thể vô tình tiếp tay cho tin giả lan rộng.',
     avatarPath: './assets/members/hpthe.jpg',
+    avatarPosition: '50% 42%',
   },
   {
     id: 'pmhung',
@@ -236,5 +244,6 @@ export const teamMembers: TeamMember[] = [
     personalPerspective:
       'Công nghệ cho ta công cụ tìm kiếm sự thật trong tích tắc, nhưng chính ý thức cảnh giác và kỷ luật cá nhân mới quyết định sự an toàn của mỗi người.',
     avatarPath: './assets/members/pmhung.jpg',
+    avatarPosition: '50% 25%',
   },
 ];

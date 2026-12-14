@@ -5,12 +5,15 @@ import {
   ChevronRight,
   Clapperboard,
   Clock,
+  Expand,
+  ExternalLink,
   EyeOff,
   FileWarning,
   Rewind,
   RotateCcw,
   ShieldCheck,
   Users,
+  X,
 } from 'lucide-react';
 import {
   evidenceItems,
@@ -96,6 +99,7 @@ export const MuseumPage: React.FC = () => {
   const [pulseMap, setPulseMap] = useState<Record<string, 'rewind' | 'blind' | undefined>>({});
   const [interactedMap, setInteractedMap] = useState<Record<string, boolean>>({});
   const [activeChapterIdx, setActiveChapterIdx] = useState<number>(0);
+  const [posterLightboxOpen, setPosterLightboxOpen] = useState<boolean>(false);
 
   const timersRef = useRef<Record<string, number>>({});
 
@@ -105,6 +109,15 @@ export const MuseumPage: React.FC = () => {
       Object.values(timers).forEach((timerId) => window.clearTimeout(timerId));
     };
   }, []);
+
+  useEffect(() => {
+    if (!posterLightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPosterLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [posterLightboxOpen]);
 
   const triggerPulse = (id: string, dir: 'rewind' | 'blind') => {
     if (timersRef.current[id]) {
@@ -671,14 +684,30 @@ export const MuseumPage: React.FC = () => {
 
           <div className="mk-poster-stage">
             <div className="mk-poster-mount">
-              <div className="mk-poster-artwork">
-                {/* Chép file poster-chinh-thuc.jpg vào public/assets/poster/ để tự động thay khung đồ họa chờ */}
-                <SmartAsset
-                  src={projectMeta.brandAssets.posterImage}
-                  alt={`Poster đồ án ${projectMeta.filmTitle}`}
-                  variant="poster"
-                />
-              </div>
+              <button
+                type="button"
+                className="mk-poster-artwork-btn"
+                aria-label="Phóng to Poster đồ án toàn màn hình"
+                onClick={() => setPosterLightboxOpen(true)}
+              >
+                <div className="mk-poster-artwork">
+                  <SmartAsset
+                    src={projectMeta.brandAssets.posterImage}
+                    alt={`Poster đồ án ${projectMeta.filmTitle}`}
+                    variant="poster"
+                    fit="contain"
+                  />
+                </div>
+              </button>
+              <button
+                type="button"
+                className="btn btn--secondary btn--compact"
+                style={{ width: '100%', marginTop: '10px' }}
+                onClick={() => setPosterLightboxOpen(true)}
+              >
+                <Expand size={15} aria-hidden="true" />
+                Xem Poster toàn màn hình
+              </button>
             </div>
 
             <div className="mk-editorial-column">
@@ -713,6 +742,58 @@ export const MuseumPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {posterLightboxOpen && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Poster đồ án ${projectMeta.filmTitle}`}
+          onClick={() => setPosterLightboxOpen(false)}
+        >
+          <div className="mk-poster-lightbox-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="mk-poster-lightbox-head">
+              <div>
+                <h3 style={{ margin: '0 0 4px' }}>
+                  Poster chính thức — IGNORANCE: CAN I OVERCOME IT?
+                </h3>
+                <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                  Ấn phẩm truyền thông chính thức của nhóm {projectMeta.teamName}
+                </span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                <a
+                  href={projectMeta.brandAssets.posterImage}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--secondary btn--compact"
+                >
+                  <ExternalLink size={15} aria-hidden="true" />
+                  Mở ảnh gốc
+                </a>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--compact"
+                  style={{ minWidth: '44px', minHeight: '44px' }}
+                  onClick={() => setPosterLightboxOpen(false)}
+                  aria-label="Đóng cửa sổ xem Poster"
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="mk-poster-lightbox-stage">
+              <SmartAsset
+                src={projectMeta.brandAssets.posterImage}
+                alt={`Poster đồ án ${projectMeta.filmTitle}`}
+                variant="poster"
+                fit="contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

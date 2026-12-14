@@ -749,16 +749,18 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
                     borderRadius: '10px',
                     overflow: 'hidden',
                     border: '1px solid var(--border-strong)',
-                    aspectRatio: '420 / 580',
+                    aspectRatio: '764 / 1024',
                     maxWidth: '280px',
                     width: '100%',
                     marginInline: 'auto',
+                    backgroundColor: '#121A22',
                   }}
                 >
                   <SmartAsset
                     src={projectMeta.brandAssets.posterImage}
                     alt="Poster đồ án"
                     variant="poster"
+                    fit="contain"
                   />
                 </div>
 
