@@ -43,6 +43,27 @@ export interface FilmChapter {
   summary: string;
 }
 
+export function toVideoEmbedUrl(url: string): string | null {
+  if (!url) return null;
+  if (url.includes('youtube.com/embed/')) return url;
+  const ytShort = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+  if (ytShort) return `https://www.youtube.com/embed/${ytShort[1]}`;
+  const ytWatch = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+  if (ytWatch) return `https://www.youtube.com/embed/${ytWatch[1]}`;
+
+  if (url.includes('drive.google.com')) {
+    const drivePathMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (drivePathMatch) {
+      return `https://drive.google.com/file/d/${drivePathMatch[1]}/preview`;
+    }
+    const driveQueryMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (driveQueryMatch) {
+      return `https://drive.google.com/file/d/${driveQueryMatch[1]}/preview`;
+    }
+  }
+  return null;
+}
+
 export const filmChapters: FilmChapter[] = [
   {
     timeRange: '0:00 – 0:45',
@@ -66,7 +87,7 @@ export const filmChapters: FilmChapter[] = [
       'Đối chiếu ý kiến khảo sát thực tế của sinh viên với 3 tầng nhận thức (Helen Keller, tàu con thoi Challenger, ngành thuốc lá) cùng cơ chế Dunning-Kruger và buồng vang mạng xã hội.',
   },
   {
-    timeRange: '6:45 – 9:00',
+    timeRange: '6:45 – 9:28',
     title: 'Part 3 & Kết: Tua ngược quyết định & Thông điệp cốt lõi',
     format: 'Hiệu ứng Rewind trên Video AI nhịp độ nhanh + Lồng tiếng kết của 8 thành viên',
     summary:

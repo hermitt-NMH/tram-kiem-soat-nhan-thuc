@@ -158,11 +158,11 @@ export const projectRoadmap = [
   },
   {
     phase: 'Giai đoạn 04',
-    title: 'Chốt thu âm lồng tiếng 8 thành viên & Xuất bản Video AI hoàn chỉnh',
+    title: 'Thu âm lồng tiếng 8 thành viên & Xuất bản Video AI hoàn chỉnh',
     owner: 'Huỳnh Phương Thế (Phụ trách Video AI & hậu kỳ) cùng toàn bộ 8 thành viên thu âm lồng tiếng',
-    deliverables: 'Chốt lịch thu âm lồng tiếng đồng bộ cho 6 vật chứng + Vox-pop + kết thúc, dựng & xuất bản Video AI rõ nét.',
-    verification: 'Video AI hoàn chỉnh khớp lời thoại 8 thành viên.',
-    status: 'Đang hoàn thiện trọng tâm',
+    deliverables: 'Hoàn tất thu âm lồng tiếng 8 thành viên đồng bộ nhịp phụ đề cho 6 vật chứng, Vox-pop & thông điệp kết; xuất bản Video AI chuẩn Full HD 1080p 60 FPS tích hợp phát trực tiếp trên Website.',
+    verification: 'Video AI Full HD 60 FPS hoàn chỉnh (9 phút 28 giây) phát trực tiếp tại mục Bảo Tàng.',
+    status: 'Đã hoàn thành',
   },
   {
     phase: 'Giai đoạn 05',

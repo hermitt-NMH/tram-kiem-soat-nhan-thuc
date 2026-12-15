@@ -7,6 +7,7 @@ import {
   EyeOff,
   FileWarning,
   Film,
+  Play,
   Rewind,
   RotateCcw,
   ShieldCheck,
@@ -20,7 +21,7 @@ import {
   rootCauses,
   surveyDataset,
 } from '../data/researchData';
-import { evidenceItems, filmChapters } from '../data/evidenceData';
+import { evidenceItems, filmChapters, toVideoEmbedUrl } from '../data/evidenceData';
 import { SmartAsset } from './SmartAsset';
 import type { RouteKey } from './Header';
 import '../styles/museum-deck.css';
@@ -47,6 +48,9 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
   const [slideIndex, setSlideIndex] = useState(0);
   const [navDirection, setNavDirection] = useState<'initial' | 'next' | 'prev'>('initial');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [showInlineVideo, setShowInlineVideo] = useState(false);
+
+  const slideVideoEmbedUrl = toVideoEmbedUrl(projectMeta.links.youtubeVideoUrl);
 
   const [activeEvIndex, setActiveEvIndex] = useState(0);
   const [deckRewoundMap, setDeckRewoundMap] = useState<Record<string, boolean>>({});
@@ -81,6 +85,7 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
         return clamped;
       });
       setDrawerOpen(false);
+      setShowInlineVideo(false);
       if (deckBodyRef.current) {
         deckBodyRef.current.scrollTop = 0;
       }
@@ -730,66 +735,96 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
                     <span className="meta-pill">8 thành viên trực tiếp thu âm & lồng tiếng</span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn--primary"
-                  onClick={() => {
-                    onClose();
-                    onJumpToRoute('museum');
-                  }}
-                >
-                  <Film size={18} aria-hidden="true" />
-                  Mở khung phát Video AI toàn trang
-                </button>
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  {slideVideoEmbedUrl && (
+                    <button
+                      type="button"
+                      className={showInlineVideo ? 'btn btn--secondary' : 'btn btn--primary'}
+                      onClick={() => setShowInlineVideo((prev) => !prev)}
+                    >
+                      <Play size={18} aria-hidden="true" />
+                      {showInlineVideo ? 'Quay lại Poster & 4 hồi' : 'Phát Video ngay trong Slide'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className={slideVideoEmbedUrl ? 'btn btn--secondary' : 'btn btn--primary'}
+                    onClick={() => {
+                      onClose();
+                      onJumpToRoute('museum');
+                      window.setTimeout(() => {
+                        document.getElementById('video-san-pham')?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start',
+                        });
+                      }, 120);
+                    }}
+                  >
+                    <Film size={18} aria-hidden="true" />
+                    Mở khung phát Video AI toàn trang
+                  </button>
+                </div>
               </div>
 
-              <div className="mk-deck-poster-split">
-                <div
-                  style={{
-                    borderRadius: '10px',
-                    overflow: 'hidden',
-                    border: '1px solid var(--border-strong)',
-                    aspectRatio: '764 / 1024',
-                    maxWidth: '280px',
-                    width: '100%',
-                    marginInline: 'auto',
-                    backgroundColor: '#121A22',
-                  }}
-                >
-                  <SmartAsset
-                    src={projectMeta.brandAssets.posterImage}
-                    alt="Poster đồ án"
-                    variant="poster"
-                    fit="contain"
+              {showInlineVideo && slideVideoEmbedUrl ? (
+                <div className="mk-video-stage" style={{ marginBottom: 0 }}>
+                  <iframe
+                    src={slideVideoEmbedUrl}
+                    title={projectMeta.filmTitle}
+                    style={{ width: '100%', height: '100%', border: 0 }}
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                    allowFullScreen
                   />
                 </div>
+              ) : (
+                <div className="mk-deck-poster-split">
+                  <div
+                    style={{
+                      borderRadius: '10px',
+                      overflow: 'hidden',
+                      border: '1px solid var(--border-strong)',
+                      aspectRatio: '764 / 1024',
+                      maxWidth: '280px',
+                      width: '100%',
+                      marginInline: 'auto',
+                      backgroundColor: '#121A22',
+                    }}
+                  >
+                    <SmartAsset
+                      src={projectMeta.brandAssets.posterImage}
+                      alt="Poster đồ án"
+                      variant="poster"
+                      fit="contain"
+                    />
+                  </div>
 
-                <div style={{ display: 'grid', gap: '12px' }}>
-                  {filmChapters.map((ch) => (
-                    <div
-                      key={ch.timeRange}
-                      className="surface-card"
-                      style={{ padding: '16px 20px', gap: '6px' }}
-                    >
+                  <div style={{ display: 'grid', gap: '12px' }}>
+                    {filmChapters.map((ch) => (
                       <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          flexWrap: 'wrap',
-                          gap: '8px',
-                        }}
+                        key={ch.timeRange}
+                        className="surface-card"
+                        style={{ padding: '16px 20px', gap: '6px' }}
                       >
-                        <strong style={{ fontFamily: 'var(--font-display)' }}>{ch.title}</strong>
-                        <span className="evidence-code">{ch.timeRange}</span>
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            flexWrap: 'wrap',
+                            gap: '8px',
+                          }}
+                        >
+                          <strong style={{ fontFamily: 'var(--font-display)' }}>{ch.title}</strong>
+                          <span className="evidence-code">{ch.timeRange}</span>
+                        </div>
+                        <p style={{ fontSize: '0.96rem', color: 'var(--text-secondary)' }}>
+                          {ch.summary}
+                        </p>
                       </div>
-                      <p style={{ fontSize: '0.96rem', color: 'var(--text-secondary)' }}>
-                        {ch.summary}
-                      </p>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
 

@@ -31,7 +31,7 @@ export const projectMeta = {
   filmSetting: 'Trạm Kiểm Soát Nhận Thức',
   filmVersion:
     'Video dựng bằng công cụ AI kết hợp Đồ họa (Motion Graphic) & 8 thành viên thu âm lồng tiếng',
-  filmDuration: '8 – 9 phút',
+  filmDuration: '9 phút 28 giây',
   openingHook:
     'Ở thế kỷ 21, nhân loại chỉ mất 0,3 giây để tra cứu cả kho tri thức thế giới, nhưng lại mất cả tương lai chỉ vì một quyết định thiếu hiểu biết.',
   coreMessage:
@@ -43,7 +43,7 @@ export const projectMeta = {
     'Cái tên "Yêu Khoa Học Chọn Tự Nhiên" vừa gửi gắm tình yêu dành cho mái trường Đại học Khoa học Tự nhiên (HCMUS), vừa thể hiện thái độ tôn trọng phương pháp tư duy khoa học — quan sát, đặt nghi vấn, đối chiếu bằng chứng khách quan — thay vì chọn lối sống cảm tính hay nhắm mắt chạy theo đám đông.',
   links: {
     googleDriveFolder: '', // Dán link thư mục Google Drive chung của nhóm tại đây
-    youtubeVideoUrl: '', // Dán link YouTube embed hoặc link video MP4 sản phẩm tại đây
+    youtubeVideoUrl: 'https://drive.google.com/file/d/156sSZ-OjcgeXsS9Gi8iNms4rJyGnRPYu/view?usp=sharing',
     finalReportPdf: './assets/docs/cuon-bao-cao-cuoi-ky.pdf',
     charterPdf: './assets/docs/hop-dong-thanh-lap-nhom.pdf',
   },

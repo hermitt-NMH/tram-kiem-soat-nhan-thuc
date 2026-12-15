@@ -17,6 +17,7 @@ import {
 import {
   evidenceItems,
   filmChapters,
+  toVideoEmbedUrl,
   type DossierGroup,
   type IgnoranceCategory,
 } from '../data/evidenceData';
@@ -39,7 +40,7 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
   {
     actNumber: '01',
     durationLabel: '45 giây',
-    endRatio: 45 / 540,
+    endRatio: 45 / 568,
     focusScope: 'Mở hồ sơ Trạm Kiểm Soát bằng hình ảnh dựng AI & giới thiệu 6 vật chứng (VC-01 – VC-06)',
     crew: [
       { code: 'Đặng Đức Huy', role: 'Lồng tiếng Người Gác Trạm 1 — Dẫn chuyện mở đầu' },
@@ -49,7 +50,7 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
   {
     actNumber: '02',
     durationLabel: '3 phút 45 giây',
-    endRatio: 270 / 540,
+    endRatio: 270 / 568,
     focusScope: 'Tái hiện bằng Video AI: Hồ sơ Học tập (VC-01 – VC-03) & Hồ sơ Đời sống (VC-04 – VC-06)',
     crew: [
       { code: 'Đặng Đức Huy', role: 'Lồng tiếng Người Gác Trạm 1 (VC-01 – VC-03)' },
@@ -61,7 +62,7 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
   {
     actNumber: '03',
     durationLabel: '2 phút 15 giây',
-    endRatio: 405 / 540,
+    endRatio: 405 / 568,
     focusScope: 'Vox-pop khảo sát sinh viên · Motion Graphic 3 tầng Ignorance (Helen Keller, Challenger, thuốc lá) · Dunning-Kruger',
     crew: [
       { code: 'Nguyễn Minh Hoàng', role: 'Lồng tiếng Phóng viên Vox-pop & Giải mã tâm lý – xã hội' },
@@ -70,7 +71,7 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
   },
   {
     actNumber: '04',
-    durationLabel: '2 phút 15 giây',
+    durationLabel: '2 phút 43 giây',
     endRatio: 1,
     focusScope: 'Hiệu ứng Tua ngược Video AI Part 3A (Học tập) & Part 3B (Đời sống) · Thông điệp kết',
     crew: [
@@ -81,16 +82,6 @@ const ACT_DIRECTOR_META: DirectorCueMeta[] = [
     ],
   },
 ];
-
-function toYoutubeEmbedUrl(url: string): string | null {
-  if (!url) return null;
-  if (url.includes('youtube.com/embed/')) return url;
-  const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
-  if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
-  const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
-  if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
-  return null;
-}
 
 export const MuseumPage: React.FC = () => {
   const [dossierFilter, setDossierFilter] = useState<'all' | DossierGroup>('all');
@@ -167,7 +158,7 @@ export const MuseumPage: React.FC = () => {
     return 'status-badge status-badge--vincible';
   };
 
-  const embedUrl = toYoutubeEmbedUrl(projectMeta.links.youtubeVideoUrl);
+  const embedUrl = toVideoEmbedUrl(projectMeta.links.youtubeVideoUrl);
   const activeChapter = filmChapters[activeChapterIdx] ?? filmChapters[0];
   const activeCueMeta = ACT_DIRECTOR_META[activeChapterIdx] ?? ACT_DIRECTOR_META[0];
 
@@ -462,12 +453,12 @@ export const MuseumPage: React.FC = () => {
       </section>
 
       {/* Film Player & Interactive 4-Act Guided Storyboard Scrubber */}
-      <section className="section section--stage">
+      <section id="video-san-pham" className="section section--stage" style={{ scrollMarginTop: '84px' }}>
         <div className="wrap">
           <div className="section-head">
             <div>
               <h2>Sản phẩm Video AI: {projectMeta.filmTitle}</h2>
-              <p className="section-lead">{projectMeta.filmVersion}.</p>
+              <p className="section-lead">{projectMeta.filmVersion} · Full HD 1080p 60 FPS ({projectMeta.filmDuration}).</p>
             </div>
           </div>
 
@@ -482,13 +473,15 @@ export const MuseumPage: React.FC = () => {
                 src={embedUrl}
                 title={projectMeta.filmTitle}
                 style={{ width: '100%', height: '100%', border: 0 }}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
               />
             ) : projectMeta.links.youtubeVideoUrl ? (
               <video
                 src={projectMeta.links.youtubeVideoUrl}
                 controls
+                playsInline
+                preload="metadata"
                 style={{ width: '100%', height: '100%' }}
               />
             ) : (
@@ -519,7 +512,7 @@ export const MuseumPage: React.FC = () => {
                 </span>
               </div>
               <span className="mk-scrubber-total">
-                Trục kịch bản 0:00 – 9:00 · Chọn từng hồi để xem bảng chỉ đạo
+                Trục kịch bản 0:00 – 9:28 · Chọn từng hồi để xem bảng chỉ đạo
               </span>
             </div>
 
@@ -536,9 +529,9 @@ export const MuseumPage: React.FC = () => {
                 style={{ transform: `scaleX(${activeCueMeta.endRatio})` }}
               />
               <div className="mk-timeline-segment-markers" aria-hidden="true">
-                <span className="mk-timeline-notch" style={{ left: '8.33%' }} />
-                <span className="mk-timeline-notch" style={{ left: '50%' }} />
-                <span className="mk-timeline-notch" style={{ left: '75%' }} />
+                <span className="mk-timeline-notch" style={{ left: '7.92%' }} />
+                <span className="mk-timeline-notch" style={{ left: '47.54%' }} />
+                <span className="mk-timeline-notch" style={{ left: '71.3%' }} />
               </div>
             </div>
 
@@ -547,7 +540,7 @@ export const MuseumPage: React.FC = () => {
               <span>0:45</span>
               <span>4:30</span>
               <span>6:45</span>
-              <span>9:00</span>
+              <span>9:28</span>
             </div>
           </div>
 
