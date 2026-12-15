@@ -721,7 +721,7 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({
                 }}
               >
                 <div>
-                  <h2 style={{ marginBottom: '4px' }}>Sản phẩm Nhóm: Video dựng AI (8–9 phút) & Poster</h2>
+                  <h2 style={{ marginBottom: '4px' }}>Sản phẩm Nhóm: Video dựng AI & Poster</h2>
                   <p className="section-lead">{projectMeta.filmVersion}</p>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '10px' }}>
                     <span className="meta-pill meta-pill--accent">

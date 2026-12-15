@@ -799,11 +799,11 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Survey N=33 -> Script V5 Transformation Matrix */}
+          {/* Survey N=33 -> Film Transformation Matrix */}
           <div className="surface-card" style={{ marginTop: '28px' }}>
             <div>
               <h3 style={{ marginBottom: '4px' }}>
-                Chuyển hóa dữ liệu khảo sát (N = 33) vào Kịch bản V5 “Trạm Kiểm Soát Nhận Thức”
+                Chuyển hóa dữ liệu khảo sát (N = 33) — “Trạm Kiểm Soát Nhận Thức”
               </h3>
               <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', margin: 0 }}>
                 Mọi tình huống trọng tâm trong bộ phim đều bắt nguồn từ số liệu định lượng thực tế, bổ sung thêm Vật chứng 02 (Invincible Ignorance) và Vật chứng 06 (an toàn đời sống) để hoàn thiện bức tranh lý thuyết.
@@ -816,7 +816,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
                   <tr>
                     <th style={{ width: '24%' }}>Nhóm câu hỏi (N = 33)</th>
                     <th style={{ width: '31%' }}>Kết quả nổi bật</th>
-                    <th>Cách hiện thực hóa trong Kịch bản V5</th>
+                    <th>Cách hiện thực hóa trong phim ngắn</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -826,7 +826,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
                         <strong>{row.surveyGroup}</strong>
                       </td>
                       <td data-label="Kết quả nổi bật">{row.highlightResult}</td>
-                      <td data-label="Ứng dụng Kịch bản V5">{row.scriptApplication}</td>
+                      <td data-label="Ứng dụng trong phim">{row.scriptApplication}</td>
                     </tr>
                   ))}
                 </tbody>

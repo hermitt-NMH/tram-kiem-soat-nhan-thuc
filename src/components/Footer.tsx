@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <div className="footer-nav-col">
-              <h3 className="footer-nav-title">Hồ sơ Nhóm chuẩn Đề cương</h3>
+              <h3 className="footer-nav-title">Hồ sơ & Quản trị Nhóm</h3>
               <ul className="footer-nav-list">
                 {DOSSIER_LINKS.map((item) => {
                   const isActive = activeRoute === item.route;

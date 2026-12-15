@@ -261,7 +261,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Clapperboard size={21} color="var(--accent-primary)" aria-hidden="true" style={{ flexShrink: 0 }} />
                   <h2 style={{ fontSize: '1.35rem', margin: 0 }}>
-                    Vai lồng tiếng & Phân đoạn đảm nhận trong Kịch bản V5
+                    Vai lồng tiếng & Phân đoạn đảm nhận trong Kịch bản phim
                   </h2>
                 </div>
 
@@ -488,7 +488,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
             <div>
               <h2>Bảng tổng hợp phân vai lồng tiếng & Hạng mục đảm nhận (8 thành viên)</h2>
               <p className="section-lead">
-                Đối chiếu nhanh vai trò tổ chức nhóm, vai thu âm lồng tiếng và các phân đoạn đảm nhận trong Kịch bản V5.
+                Đối chiếu nhanh vai trò tổ chức nhóm, vai thu âm lồng tiếng và các phân đoạn đảm nhận trong phim ngắn.
               </p>
             </div>
           </div>
@@ -500,7 +500,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({
                   <th>STT</th>
                   <th>Họ và tên / MSSV</th>
                   <th>Phụ trách chính trong nhóm</th>
-                  <th>Vai lồng tiếng Kịch bản V5</th>
+                  <th>Vai lồng tiếng trong phim</th>
                   <th>Phân đoạn đảm nhận</th>
                   <th>Hồ sơ</th>
                 </tr>

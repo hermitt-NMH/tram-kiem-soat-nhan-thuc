@@ -56,7 +56,7 @@ export const IdentityGalleryPage: React.FC = () => {
     categoryLabel: 'Chân dung thành viên',
     title: m.fullName,
     dateLabel: m.teamRole,
-    contextNote: `Vai lồng tiếng Kịch bản V5: ${m.filmRole}.`,
+    contextNote: `Vai lồng tiếng trong phim: ${m.filmRole}.`,
     imagePath: m.avatarPath,
     codeTag: m.shortName,
     avatarPosition: m.avatarPosition,

@@ -30,7 +30,7 @@ export const projectMeta = {
   filmTitle: 'Bảo Tàng Của Những Lựa Chọn Mù Quáng',
   filmSetting: 'Trạm Kiểm Soát Nhận Thức',
   filmVersion:
-    'Kịch bản V5 — Video dựng bằng công cụ AI kết hợp Đồ họa (Motion Graphic) & 8 thành viên thu âm lồng tiếng',
+    'Video dựng bằng công cụ AI kết hợp Đồ họa (Motion Graphic) & 8 thành viên thu âm lồng tiếng',
   filmDuration: '8 – 9 phút',
   openingHook:
     'Ở thế kỷ 21, nhân loại chỉ mất 0,3 giây để tra cứu cả kho tri thức thế giới, nhưng lại mất cả tương lai chỉ vì một quyết định thiếu hiểu biết.',
@@ -147,7 +147,7 @@ export const teamMembers: TeamMember[] = [
     responsibilities: [
       'Phối hợp cùng Nguyễn Tân Hải Huy và Đặng Đức Huy tổng hợp ý chính, số liệu nổi bật từ bài nghiên cứu; thiết kế bố cục Poster báo cáo trực quan, màu sắc hài hòa và dễ đọc',
       'Trực tiếp thu âm lồng tiếng nhân vật Minh – Sinh viên A xuyên suốt 3 tình huống học tập (TH 1, TH 2 thuyết trình, TH 3) và cảnh sửa sai ở Part 3A',
-      'Phối hợp rà soát nội dung trình bày để đảm bảo sự nhất quán giữa Poster và mạch kịch bản V5',
+      'Phối hợp rà soát nội dung trình bày để đảm bảo sự nhất quán giữa Poster và mạch kịch bản phim',
     ],
     personalPerspective:
       'Thu âm lời thoại cho nhân vật Minh giúp mình nhìn thấy chính hình ảnh quen thuộc của sinh viên tụi mình: đôi khi chỉ cần dám giơ tay hỏi ngay trên lớp là đã tháo gỡ được cả chuỗi áp lực về sau.',

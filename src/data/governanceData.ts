@@ -55,7 +55,7 @@ export const charterData = {
       },
       {
         channel: 'Kho lưu trữ tập trung (Google Drive)',
-        usage: 'Lưu trữ toàn bộ biểu mẫu, kịch bản V5, dữ liệu khảo sát (N = 33), file thu âm lồng tiếng, phân cảnh video AI, file thiết kế, mã nguồn web và minh chứng.',
+        usage: 'Lưu trữ toàn bộ biểu mẫu, kịch bản phim, dữ liệu khảo sát (N = 33), file thu âm lồng tiếng, phân cảnh video AI, file thiết kế, mã nguồn web và minh chứng.',
         sla: 'Cập nhật file ngay sau khi hoàn tất đầu việc trong tuần.',
       },
     ],
@@ -65,7 +65,7 @@ export const charterData = {
   rewardsAndPenalties: {
     rewards: [
       'Hoàn thành xuất sắc, vượt tiến độ các đầu việc trọng tâm: được ghi nhận cộng điểm đóng góp ưu tiên trong bảng đánh giá chéo cuối kỳ.',
-      'Đóng góp ý tưởng đột phá (như cấu trúc 6 vật chứng & cơ chế Tua Ngược của Kịch bản V5) hoặc hỗ trợ đồng đội tháo gỡ khó khăn kỹ thuật: được tuyên dương trong biên bản họp và ghi nhận minh chứng nổi bật.',
+      'Đóng góp ý tưởng đột phá (như cấu trúc 6 vật chứng & cơ chế Tua Ngược) hoặc hỗ trợ đồng đội tháo gỡ khó khăn kỹ thuật: được tuyên dương trong biên bản họp và ghi nhận minh chứng nổi bật.',
       'Tham gia chuyên cần 100% các buổi họp, phiên thu âm lồng tiếng và kiểm duyệt sản phẩm: được đảm bảo mức điểm thái độ tối đa khi bình xét nội bộ.',
     ],
     penalties: [
@@ -111,7 +111,7 @@ export const driveFolderStructure = [
   },
   {
     folder: '03_KichBan_PhanCanh',
-    description: 'Các phiên bản phát triển kịch bản từ V1 đến bản chốt Kịch bản V5, bảng phân vai lồng tiếng 8 thành viên và bộ prompt phân cảnh AI.',
+    description: 'Kịch bản phân cảnh chính thức, bảng phân vai lồng tiếng 8 thành viên và bộ prompt dựng cảnh AI.',
     access: 'Toàn bộ thành viên xem; Tổ kịch bản cập nhật phiên bản.',
   },
   {
@@ -142,10 +142,10 @@ export const projectRoadmap = [
   },
   {
     phase: 'Giai đoạn 02',
-    title: 'Nghiên cứu học thuật, Khảo sát thực tế (N = 33) & Chốt Kịch bản V5',
+    title: 'Nghiên cứu học thuật, Khảo sát thực tế (N = 33) & Chốt Kịch bản phim',
     owner: 'Nguyễn Tân Hải Huy, Đặng Đức Huy, Nguyễn Minh Hoàng, Lương Ngọc Thành Huy, Nguyễn Ngọc Đan Thy',
-    deliverables: 'Hoàn tất khảo sát 33 sinh viên (8 câu hỏi, 100% phiếu hợp lệ), phân tích 5 phát hiện cốt lõi và chuyển hóa trực tiếp vào Kịch bản V5 "Trạm Kiểm Soát Nhận Thức".',
-    verification: 'Báo cáo tổng kết khảo sát (N = 33), sơ đồ tư duy & văn bản Kịch bản V5 hoàn chỉnh.',
+    deliverables: 'Hoàn tất khảo sát 33 sinh viên (8 câu hỏi, 100% phiếu hợp lệ), phân tích 5 phát hiện cốt lõi và chuyển hóa trực tiếp thành 6 Vật chứng trong phim “Trạm Kiểm Soát Nhận Thức”.',
+    verification: 'Báo cáo tổng kết khảo sát (N = 33), sơ đồ tư duy & văn bản kịch bản hoàn chỉnh.',
     status: 'Đã hoàn thành',
   },
   {
@@ -160,8 +160,8 @@ export const projectRoadmap = [
     phase: 'Giai đoạn 04',
     title: 'Chốt thu âm lồng tiếng 8 thành viên & Xuất bản Video AI hoàn chỉnh',
     owner: 'Huỳnh Phương Thế (Phụ trách Video AI & hậu kỳ) cùng toàn bộ 8 thành viên thu âm lồng tiếng',
-    deliverables: 'Chốt lịch thu âm lồng tiếng đồng bộ cho 6 vật chứng + Vox-pop + kết thúc, dựng & xuất bản Video AI 8–9 phút rõ nét.',
-    verification: 'Video AI 8–9 phút hoàn chỉnh khớp lời thoại 8 thành viên.',
+    deliverables: 'Chốt lịch thu âm lồng tiếng đồng bộ cho 6 vật chứng + Vox-pop + kết thúc, dựng & xuất bản Video AI rõ nét.',
+    verification: 'Video AI hoàn chỉnh khớp lời thoại 8 thành viên.',
     status: 'Đang hoàn thiện trọng tâm',
   },
   {

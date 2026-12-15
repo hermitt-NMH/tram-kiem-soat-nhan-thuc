@@ -374,7 +374,7 @@ export const SmartAsset: React.FC<SmartAssetProps> = ({
           fontFamily="JetBrains Mono, monospace"
           fontSize="10.5"
         >
-          ĐỀ TÀI 03 · KỊCH BẢN V5 · 2026 – 2027
+          ĐỀ TÀI 03 · KỸ NĂNG MỀM · 2026 – 2027
         </text>
       </svg>
     );

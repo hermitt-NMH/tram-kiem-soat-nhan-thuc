@@ -65,9 +65,6 @@ export const GovernancePage: React.FC = () => {
           <div className="section-head">
             <div>
               <h2>Hồ sơ Quản trị Nhóm: Biên bản, Quy tắc & Kế hoạch Giao tiếp</h2>
-              <p className="section-lead">
-                Hệ thống hóa đầy đủ theo 4 Biểu mẫu hướng dẫn của môn {projectMeta.courseName} ({projectMeta.academicYear}): Hợp đồng thành lập nhóm, Kế hoạch giao tiếp & Thưởng – Phạt, Kho chia sẻ tài liệu và Bảng kế hoạch theo dõi tiến độ.
-              </p>
             </div>
 
             {projectMeta.links.googleDriveFolder ? (
@@ -317,7 +314,7 @@ export const GovernancePage: React.FC = () => {
               <div className="surface-card pc-doc-card">
                 <h3>Thang điểm Đánh giá Chéo Thành viên Cuối môn học</h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                  Cuối học kỳ, từng thành viên trong 8 người lần lượt đánh giá 7 thành viên còn lại kèm lý do minh bạch dựa trên khung điểm chuẩn của đề cương:
+                  Cuối học kỳ, từng thành viên trong 8 người lần lượt đánh giá 7 thành viên còn lại kèm lý do minh bạch dựa trên thang điểm đánh giá chéo:
                 </p>
                 <div className="table-scroll">
                   <table className="data-table data-table--stack pc-gov-table">

@@ -467,10 +467,7 @@ export const MuseumPage: React.FC = () => {
           <div className="section-head">
             <div>
               <h2>Sản phẩm Video AI: {projectMeta.filmTitle}</h2>
-              <p className="section-lead">
-                {projectMeta.filmVersion} · Thời lượng dự kiến:{' '}
-                <span className="mono">{projectMeta.filmDuration}</span>.
-              </p>
+              <p className="section-lead">{projectMeta.filmVersion}.</p>
             </div>
           </div>
 
@@ -503,7 +500,7 @@ export const MuseumPage: React.FC = () => {
                   Video AI sản phẩm chính thức: {projectMeta.filmTitle}
                 </h3>
                 <p style={{ color: '#D5CFC2', marginInline: 'auto', marginBottom: '16px' }}>
-                  Tác phẩm thời lượng 8–9 phút được dựng bằng công cụ tạo video AI kết hợp đồ họa chuyển động (Motion Graphic), với toàn bộ lời thoại do 8 thành viên trực tiếp thu âm và lồng tiếng. Hiện nhóm đang hoàn thiện công đoạn đồng bộ âm thanh lồng tiếng và xuất bản HD.
+                  Tác phẩm được dựng bằng công cụ tạo video AI kết hợp đồ họa chuyển động (Motion Graphic), với toàn bộ lời thoại do 8 thành viên trực tiếp thu âm và lồng tiếng. Hiện nhóm đang hoàn thiện công đoạn đồng bộ âm thanh lồng tiếng và xuất bản HD.
                 </p>
                 <span className="mk-stage-pill">
                   Video dựng bằng AI + Motion Graphic · 8 thành viên thu âm & lồng tiếng

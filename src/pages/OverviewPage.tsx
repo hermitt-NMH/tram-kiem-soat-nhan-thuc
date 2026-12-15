@@ -93,12 +93,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
             <div className="vs-hero-stagger-2">
               <div className="hero-quote vs-hero-quote">“{projectMeta.openingHook}”</div>
-
-              <p style={{ color: 'var(--text-secondary)', marginBottom: 0 }}>
-                Website báo cáo đồ án của nhóm <strong>{projectMeta.teamName}</strong> — kết nối
-                nghiên cứu lý thuyết, khảo sát sinh viên và phim ngắn dựng bằng AI, đồ họa do 8
-                thành viên lồng tiếng <strong>“{projectMeta.filmTitle}”</strong>.
-              </p>
             </div>
 
             <div className="vs-hero-stagger-3">
@@ -131,8 +125,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                   <span className="fact-label">Tầng nhận thức Ignorance</span>
                 </div>
                 <div className="fact-item">
-                  <span className="fact-num">8–9p</span>
-                  <span className="fact-label">Video AI + Đồ họa & Lồng tiếng</span>
+                  <span className="fact-num">33</span>
+                  <span className="fact-label">Sinh viên khảo sát thực tế</span>
                 </div>
               </div>
             </div>
@@ -145,7 +139,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           >
             <div className="vs-console-head">
               <div className="vs-console-meta">
-                <span className="mono vs-console-tag">TRẠM QUÉT KỊCH BẢN V5</span>
+                <span className="mono vs-console-tag">TRẠM QUÉT KỊCH BẢN</span>
                 <span className="status-badge status-badge--rewind">
                   <RotateCcw size={13} aria-hidden="true" />
                   Thử Tua Ngược trực tiếp
@@ -444,7 +438,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         <div className="wrap">
           <div className="section-head">
             <div>
-              <h2>Bản đồ nội dung Báo cáo & Tiêu chí Đề cương</h2>
+              <h2>Bản đồ nội dung Báo cáo</h2>
               <p className="section-lead">
                 Hành trình đồ án được tổ chức theo 4 chặng liên hoàn — từ cơ sở lý thuyết, sản phẩm
                 video AI lồng tiếng đến con người và hệ thống quản trị nhóm.
@@ -518,7 +512,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       <Film size={20} color="#8ed1b7" aria-hidden="true" />
                     </div>
                     <h3 style={{ margin: 0 }}>
-                      Bảo tàng 6 Vật chứng tương tác, Video AI 8–9 phút & Poster
+                      Bảo tàng 6 Vật chứng tương tác, Video AI & Poster
                     </h3>
                     <p style={{ margin: 0 }}>
                       Trải nghiệm bàn trưng bày 6 tình huống học tập – đời sống tích hợp công tắc{' '}
@@ -536,7 +530,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       </li>
                       <li>
                         <span className="vs-deliverable-dot" aria-hidden="true" />
-                        <span>Cấu trúc 4 hồi kịch bản V5 (Video AI + Đồ họa & Lồng tiếng)</span>
+                        <span>Cấu trúc 4 hồi kịch bản (Video AI + Đồ họa & Lồng tiếng)</span>
                       </li>
                     </ul>
                     <div className="vs-journey-actions">
@@ -620,7 +614,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 <div className="vs-journey-surface">
                   <div className="vs-journey-copy">
                     <div className="vs-journey-top-meta">
-                      <span className="meta-pill meta-pill--accent">Chuẩn 4 Biểu mẫu Đề cương</span>
+                      <span className="meta-pill meta-pill--accent">Hồ sơ Quản trị Nhóm</span>
                       <FileCheck2 size={20} color="var(--accent-primary)" aria-hidden="true" />
                     </div>
                     <h3 style={{ margin: 0 }}>

@@ -200,7 +200,7 @@ export const surveyDataset = {
   sampleSizeLabel: 'N = 33 sinh viên (8 câu hỏi · 100% phiếu hợp lệ)',
   surveyPeriodLabel: 'Khảo sát thực tế đồ án Kỹ năng mềm 2026 – 2027',
   methodologyNote:
-    'Khảo sát định lượng thực tế trên 33 sinh viên (8 câu hỏi bám sát 3 tầng Invincible, Vincible và Affected Ignorance) kết hợp tổng hợp góc nhìn Vox-pop để chuyển hóa trực tiếp thành 6 Vật chứng trong Kịch bản V5.',
+    'Khảo sát định lượng thực tế trên 33 sinh viên (8 câu hỏi bám sát 3 tầng Invincible, Vincible và Affected Ignorance) kết hợp tổng hợp góc nhìn Vox-pop để chuyển hóa trực tiếp thành 6 Vật chứng trong phim ngắn.',
   indicators: [
     {
       id: 'sv-ai-unverified',
