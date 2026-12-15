@@ -458,7 +458,7 @@ export const MuseumPage: React.FC = () => {
           <div className="section-head">
             <div>
               <h2>Sản phẩm Video AI: {projectMeta.filmTitle}</h2>
-              <p className="section-lead">{projectMeta.filmVersion} · Full HD 1080p 60 FPS ({projectMeta.filmDuration}).</p>
+              <p className="section-lead">{projectMeta.filmVersion}.</p>
             </div>
           </div>
 
