@@ -126,7 +126,7 @@ export const driveFolderStructure = [
   },
   {
     folder: '06_Website_CuonBaoCaoCuoiKy',
-    description: 'Mã nguồn Website báo cáo đồ án (triển khai trên Vercel), bộ ảnh nhóm/thành viên và bản thảo Cuốn báo cáo tổng kết cuối kỳ.',
+    description: 'Mã nguồn Website báo cáo đồ án (triển khai trên Vercel), bộ ảnh nhóm/thành viên và Cuốn báo cáo tổng kết cuối kỳ hoàn chỉnh.',
     access: 'Nguyễn Minh Hoàng phụ trách Website; Nguyễn Tân Hải Huy & Nguyễn Ngọc Đan Thy rà soát hoàn thiện báo cáo.',
   },
 ];
@@ -168,9 +168,9 @@ export const projectRoadmap = [
     phase: 'Giai đoạn 05',
     title: 'Biên bản họp, Hoàn thiện Cuốn báo cáo cuối kỳ & Thuyết trình tổng kết',
     owner: 'Nguyễn Tân Hải Huy (Nhóm trưởng – Biên bản & phối hợp rà soát) · Nguyễn Ngọc Đan Thy (Rà soát & hoàn thiện báo cáo) cùng cả nhóm',
-    deliverables: 'Hoàn tất biên bản họp lần 5 & phân công công việc, rà soát chỉnh sửa cuốn báo cáo cuối kỳ đầy đủ 4 biểu mẫu, đồng nhất số liệu N = 33 và báo cáo trên lớp.',
+    deliverables: 'Đã họp nhóm hoàn tất biên bản họp lần 5 & phân công công việc, hoàn thiện cuốn báo cáo cuối kỳ đầy đủ 4 biểu mẫu, đồng nhất số liệu N = 33 và hoàn thiện bài thuyết trình tổng kết.',
     verification: 'Cuốn báo cáo hoàn chỉnh, Slide & Website trình chiếu cùng bảng điểm đánh giá chéo.',
-    status: 'Chuẩn bị tổng duyệt',
+    status: 'Đã hoàn thành',
   },
 ];
 

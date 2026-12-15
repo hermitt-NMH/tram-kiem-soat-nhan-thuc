@@ -38,7 +38,7 @@ function classifyPhaseState(status: string): PhaseState {
 
 export const GovernancePage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<GovTab>('charter');
-  const [selectedPhaseIndex, setSelectedPhaseIndex] = useState<number>(2);
+  const [selectedPhaseIndex, setSelectedPhaseIndex] = useState<number>(4);
 
   const activePhase = projectRoadmap[selectedPhaseIndex] || projectRoadmap[0];
   const completedCount = projectRoadmap.filter(
@@ -356,17 +356,8 @@ export const GovernancePage: React.FC = () => {
 
               <div className="card-grid-2">
                 {driveFolderStructure.map((item) => (
-                  <div key={item.folder} className="lit-panel" style={{ display: 'grid', gap: '6px' }}>
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                      <FolderTree
-                        size={18}
-                        color="var(--accent-primary)"
-                        aria-hidden="true"
-                        style={{ flexShrink: 0, marginTop: '2px' }}
-                      />
-                      <strong className="mono pc-folder-name">{item.folder}</strong>
-                    </div>
-                    <p style={{ fontSize: '0.94rem', color: 'var(--text-primary)' }}>
+                  <div key={item.folder} className="lit-panel" style={{ display: 'grid', gap: '8px' }}>
+                    <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', margin: 0 }}>
                       {item.description}
                     </p>
                     <span style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>
@@ -402,10 +393,12 @@ export const GovernancePage: React.FC = () => {
                     <CheckCircle2 size={14} aria-hidden="true" />
                     {completedCount}/5 đã hoàn thành
                   </span>
-                  <span className="status-badge status-badge--invincible">
-                    <Clock size={14} aria-hidden="true" />
-                    {activeCount} đang triển khai
-                  </span>
+                  {activeCount > 0 && (
+                    <span className="status-badge status-badge--invincible">
+                      <Clock size={14} aria-hidden="true" />
+                      {activeCount} đang triển khai
+                    </span>
+                  )}
                 </div>
               </div>
 

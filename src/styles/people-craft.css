@@ -1027,15 +1027,15 @@
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  width: 25%;
+  width: 100%;
   background-color: var(--state-rewind-ink);
 }
 
 .pc-stepper-rail-active {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 25%;
-  width: 50%;
+  inset-inline-start: 100%;
+  width: 0;
   background-color: var(--accent-primary);
 }
 
@@ -1202,14 +1202,14 @@
     inset-inline: 0;
     inset-block-start: 0;
     width: auto;
-    height: 25%;
+    height: 100%;
   }
 
   .pc-stepper-rail-active {
     inset-inline: 0;
-    inset-block-start: 25%;
+    inset-block-start: 100%;
     width: auto;
-    height: 50%;
+    height: 0;
   }
 
   .pc-step-node {
